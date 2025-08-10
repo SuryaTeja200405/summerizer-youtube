@@ -1,0 +1,10 @@
+2025-08-10 21:44:46.491 [info] 
+
+
+
+
+2025-08-10 21:44:46.506 [info] Extension host agent started.
+2025-08-10 21:44:48.173 [info] [127.0.0.1][58e3af55][ManagementConnection] New connection established.
+2025-08-10 21:44:48.399 [info] [127.0.0.1][75809d49][ExtensionHostConnection] New connection established.
+2025-08-10 21:44:48.426 [info] ComputeTargetPlatform: linux-x64
+2025-08-10 21:44:49.275 [info] [127.0.0.1][75809d49][ExtensionHostConnection] <1256> Launched Extension Host Process.

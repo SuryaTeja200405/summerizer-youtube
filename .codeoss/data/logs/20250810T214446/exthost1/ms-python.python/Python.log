@@ -1,0 +1,6 @@
+2025-08-10 21:44:54.530 [warning] Dir "/home/yellaboinasuryateja/.pixi/envs" is not watchable (directory does not exist)
+2025-08-10 21:44:54.530 [info] Python interpreter path: ./summerizer-youtube/venv/bin/python
+2025-08-10 21:44:57.052 [info] > pyenv which python
+2025-08-10 21:44:57.053 [info] cwd: .
+2025-08-10 21:44:57.854 [info] Send text to terminal: source /home/yellaboinasuryateja/summerizer-youtube/venv/bin/activate
+2025-08-10 21:45:00.101 [info] Starting Jedi language server for yellaboinasuryateja.

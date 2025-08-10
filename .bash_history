@@ -44,3 +44,7 @@ git push -u origin main
 cd ~/summarizer-youtube
 git config --global user.name "Surya Teja Yellaboyina"
 git config --global user.email "yellaboinasuryateja@gmail.com"
+git init
+git add .
+git commit -m "Initial commit from Google Cloud Shell"
+source /home/yellaboinasuryateja/summerizer-youtube/venv/bin/activate

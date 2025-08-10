@@ -5174,37 +5174,6 @@ public class DetectText {
   const detections = result.textAnnotations;
   console.log('Text:');
   detections.forEach(text => console.log(text));"
-"2","Cloud Vision","v1","1129074","vision_text_detection","PHP","Detect text in a local file","Perform text detection on a local file.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/30b7eba83fb9fb1ac9cb91f76f31a1dcf5cb1d9f/vision/src/detect_text.php#L18-L50","GoogleCloudPlatform/php-docs-samples","vision/src/detect_text.php","30b7eba83fb9fb1ac9cb91f76f31a1dcf5cb1d9f","L18-L50","namespace Google\Cloud\Samples\Vision;
-
-use Google\Cloud\Vision\V1\ImageAnnotatorClient;
-
-/**
- * @param string $path Path to the image, e.g. ""path/to/your/image.jpg""
- */
-function detect_text(string $path)
-{
-    $imageAnnotator = new ImageAnnotatorClient();
-
-    # annotate the image
-    $image = file_get_contents($path);
-    $response = $imageAnnotator->textDetection($image);
-    $texts = $response->getTextAnnotations();
-
-    printf('%d texts found:' . PHP_EOL, count($texts));
-    foreach ($texts as $text) {
-        print($text->getDescription() . PHP_EOL);
-
-        # get bounds
-        $vertices = $text->getBoundingPoly()->getVertices();
-        $bounds = [];
-        foreach ($vertices as $vertex) {
-            $bounds[] = sprintf('(%d,%d)', $vertex->getX(), $vertex->getY());
-        }
-        print('Bounds: ' . join(', ', $bounds) . PHP_EOL);
-    }
-
-    $imageAnnotator->close();
-}"
 "2","Cloud Vision","v1","1129061","vision_fulltext_detection","PHP","Detect text in a local file","Perform text detection on a local file.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/30b7eba83fb9fb1ac9cb91f76f31a1dcf5cb1d9f/vision/src/detect_document_text.php#L18-L70","GoogleCloudPlatform/php-docs-samples","vision/src/detect_document_text.php","30b7eba83fb9fb1ac9cb91f76f31a1dcf5cb1d9f","L18-L70","namespace Google\Cloud\Samples\Vision;
 
 use Google\Cloud\Vision\V1\ImageAnnotatorClient;
@@ -5252,6 +5221,37 @@ function detect_document_text(string $path)
         }
     } else {
         print('No text found' . PHP_EOL);
+    }
+
+    $imageAnnotator->close();
+}"
+"2","Cloud Vision","v1","1129074","vision_text_detection","PHP","Detect text in a local file","Perform text detection on a local file.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/30b7eba83fb9fb1ac9cb91f76f31a1dcf5cb1d9f/vision/src/detect_text.php#L18-L50","GoogleCloudPlatform/php-docs-samples","vision/src/detect_text.php","30b7eba83fb9fb1ac9cb91f76f31a1dcf5cb1d9f","L18-L50","namespace Google\Cloud\Samples\Vision;
+
+use Google\Cloud\Vision\V1\ImageAnnotatorClient;
+
+/**
+ * @param string $path Path to the image, e.g. ""path/to/your/image.jpg""
+ */
+function detect_text(string $path)
+{
+    $imageAnnotator = new ImageAnnotatorClient();
+
+    # annotate the image
+    $image = file_get_contents($path);
+    $response = $imageAnnotator->textDetection($image);
+    $texts = $response->getTextAnnotations();
+
+    printf('%d texts found:' . PHP_EOL, count($texts));
+    foreach ($texts as $text) {
+        print($text->getDescription() . PHP_EOL);
+
+        # get bounds
+        $vertices = $text->getBoundingPoly()->getVertices();
+        $bounds = [];
+        foreach ($vertices as $vertex) {
+            $bounds[] = sprintf('(%d,%d)', $vertex->getX(), $vertex->getY());
+        }
+        print('Bounds: ' . join(', ', $bounds) . PHP_EOL);
     }
 
     $imageAnnotator->close();
@@ -26307,14 +26307,18 @@ func addCommitTimestamp(ctx context.Context, w io.Writer, db string) error {
 	return nil
 }
 "
-"9","Spanner","v1","1434253","spanner_add_timestamp_column","JAVA","Add TIMESTAMP column","Update a schema by adding a TIMESTAMP column. ","https://github.com/googleapis/java-spanner/blob/ccb110ad6835557870933c95cfd76580fd317a16/samples/snippets/src/main/java/com/example/spanner/SpannerSample.java#L721-L740","googleapis/java-spanner","samples/snippets/src/main/java/com/example/spanner/SpannerSample.java","ccb110ad6835557870933c95cfd76580fd317a16","L721-L740","  static void addCommitTimestamp(DatabaseAdminClient adminClient, DatabaseName databaseName) {
+"9","Spanner","v1","1434254","spanner_add_timestamp_column","JAVA","Add TIMESTAMP column","Update a schema by adding a TIMESTAMP column. ","https://github.com/googleapis/java-spanner/blob/ccb110ad6835557870933c95cfd76580fd317a16/samples/snippets/src/main/java/com/example/spanner/admin/archived/SpannerSample.java#L731-L754","googleapis/java-spanner","samples/snippets/src/main/java/com/example/spanner/admin/archived/SpannerSample.java","ccb110ad6835557870933c95cfd76580fd317a16","L731-L754","  static void addCommitTimestamp(DatabaseAdminClient adminClient, DatabaseId dbId) {
+    OperationFuture<Void, UpdateDatabaseDdlMetadata> op =
+        adminClient.updateDatabaseDdl(
+            dbId.getInstanceId().getInstance(),
+            dbId.getDatabase(),
+            Arrays.asList(
+                ""ALTER TABLE Albums ADD COLUMN LastUpdateTime TIMESTAMP ""
+                    + ""OPTIONS (allow_commit_timestamp=true)""),
+            null);
     try {
       // Initiate the request which returns an OperationFuture.
-      adminClient.updateDatabaseDdlAsync(
-          databaseName,
-          Arrays.asList(
-              ""ALTER TABLE Albums ADD COLUMN LastUpdateTime TIMESTAMP ""
-                  + ""OPTIONS (allow_commit_timestamp=true)"")).get();
+      op.get();
       System.out.println(""Added LastUpdateTime as a commit timestamp column in Albums table."");
     } catch (ExecutionException e) {
       // If the operation failed during execution, expose the cause.
@@ -26325,7 +26329,7 @@ func addCommitTimestamp(ctx context.Context, w io.Writer, db string) error {
       throw SpannerExceptionFactory.propagateInterrupt(e);
     }
   }"
-"9","Spanner","v1","1496805","spanner_add_timestamp_column","NODEJS","Add TIMESTAMP column","Update a schema by adding a TIMESTAMP column. ","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/archived/timestamp.js#L172-L214","googleapis/nodejs-spanner","samples/archived/timestamp.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L172-L214","  // Imports the Google Cloud client library
+"9","Spanner","v1","1496804","spanner_add_timestamp_column","NODEJS","Add TIMESTAMP column","Update a schema by adding a TIMESTAMP column. ","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/timestamp.js#L178-L227","googleapis/nodejs-spanner","samples/timestamp.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L178-L227","  // Imports the Google Cloud client library
   const {Spanner} = require('@google-cloud/spanner');
 
   /**
@@ -26340,9 +26344,8 @@ func addCommitTimestamp(ctx context.Context, w io.Writer, db string) error {
     projectId: projectId,
   });
 
-  // Gets a reference to a Cloud Spanner instance and database
-  const instance = spanner.instance(instanceId);
-  const database = instance.database(databaseId);
+  // Gets a reference to a Cloud Spanner Database Admin Client object
+  const databaseAdminClient = spanner.getDatabaseAdminClient();
 
   const request = [
     `ALTER TABLE Albums ADD COLUMN LastUpdateTime TIMESTAMP OPTIONS
@@ -26351,7 +26354,14 @@ func addCommitTimestamp(ctx context.Context, w io.Writer, db string) error {
 
   // Adds a new commit timestamp column to the Albums table
   try {
-    const [operation] = await database.updateSchema(request);
+    const [operation] = await databaseAdminClient.updateDatabaseDdl({
+      database: databaseAdminClient.databasePath(
+        projectId,
+        instanceId,
+        databaseId,
+      ),
+      statements: request,
+    });
 
     console.log('Waiting for operation to complete...');
 
@@ -26363,8 +26373,9 @@ func addCommitTimestamp(ctx context.Context, w io.Writer, db string) error {
   } catch (err) {
     console.error('ERROR:', err);
   } finally {
-    // Close the database when finished.
-    database.close();
+    // Close the spanner client when finished.
+    // The databaseAdminClient does not require explicit closure. The closure of the Spanner client will automatically close the databaseAdminClient.
+    spanner.close();
   }"
 "9","Spanner","v1","1433873","spanner_add_timestamp_column","PHP","Add TIMESTAMP column","Update a schema by adding a TIMESTAMP column. ","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8/spanner/src/admin/archived/add_timestamp_column.php#L26-L54","GoogleCloudPlatform/php-docs-samples","spanner/src/admin/archived/add_timestamp_column.php","5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8","L26-L54","use Google\Cloud\Spanner\SpannerClient;
 
@@ -30136,30 +30147,26 @@ func createTableWithDatatypes(ctx context.Context, w io.Writer, db string) error
 	return nil
 }
 "
-"9","Spanner","v1","1433962","spanner_create_table_with_datatypes","JAVA","Create table with data types","Create a table with example data types.","https://github.com/googleapis/java-spanner/blob/ccb110ad6835557870933c95cfd76580fd317a16/samples/snippets/src/main/java/com/example/spanner/admin/archived/SpannerSample.java#L1257-L1291","googleapis/java-spanner","samples/snippets/src/main/java/com/example/spanner/admin/archived/SpannerSample.java","ccb110ad6835557870933c95cfd76580fd317a16","L1257-L1291","  static void createTableWithDatatypes(DatabaseAdminClient dbAdminClient, DatabaseId id) {
-    OperationFuture<Void, UpdateDatabaseDdlMetadata> op =
-        dbAdminClient.updateDatabaseDdl(
-            id.getInstanceId().getInstance(),
-            id.getDatabase(),
-            Arrays.asList(
-                ""CREATE TABLE Venues (""
-                    + ""  VenueId         INT64 NOT NULL,""
-                    + ""  VenueName       STRING(100),""
-                    + ""  VenueInfo       BYTES(MAX),""
-                    + ""  Capacity        INT64,""
-                    + ""  AvailableDates  ARRAY<DATE>,""
-                    + ""  LastContactDate DATE,""
-                    + ""  OutdoorVenue    BOOL, ""
-                    + ""  PopularityScore FLOAT64, ""
-                    + ""  Revenue         NUMERIC, ""
-                    + ""  VenueDetails    JSON, ""
-                    + ""  LastUpdateTime  TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true)""
-                    + "") PRIMARY KEY (VenueId)""),
-            null);
+"9","Spanner","v1","1433957","spanner_create_table_with_datatypes","JAVA","Create table with data types","Create a table with example data types.","https://github.com/googleapis/java-spanner/blob/ccb110ad6835557870933c95cfd76580fd317a16/samples/snippets/src/main/java/com/example/spanner/SpannerSample.java#L1243-L1273","googleapis/java-spanner","samples/snippets/src/main/java/com/example/spanner/SpannerSample.java","ccb110ad6835557870933c95cfd76580fd317a16","L1243-L1273","  static void createTableWithDatatypes(DatabaseAdminClient dbAdminClient,
+      DatabaseName databaseName) {
     try {
       // Initiate the request which returns an OperationFuture.
-      op.get();
-      System.out.println(""Created Venues table in database: ["" + id + ""]"");
+      dbAdminClient.updateDatabaseDdlAsync(databaseName,
+          Arrays.asList(
+              ""CREATE TABLE Venues (""
+                  + ""  VenueId         INT64 NOT NULL,""
+                  + ""  VenueName       STRING(100),""
+                  + ""  VenueInfo       BYTES(MAX),""
+                  + ""  Capacity        INT64,""
+                  + ""  AvailableDates  ARRAY<DATE>,""
+                  + ""  LastContactDate DATE,""
+                  + ""  OutdoorVenue    BOOL, ""
+                  + ""  PopularityScore FLOAT64, ""
+                  + ""  Revenue         NUMERIC, ""
+                  + ""  VenueDetails    JSON, ""
+                  + ""  LastUpdateTime  TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true)""
+                  + "") PRIMARY KEY (VenueId)"")).get();
+      System.out.println(""Created Venues table in database: ["" + databaseName.toString() + ""]"");
     } catch (ExecutionException e) {
       // If the operation failed during execution, expose the cause.
       throw (SpannerException) e.getCause();
@@ -30216,41 +30223,37 @@ func createTableWithDatatypes(ctx context.Context, w io.Writer, db string) error
   await operation.promise();
 
   console.log(`Created table Venues in database ${databaseId}.`);"
-"9","Spanner","v1","1433739","spanner_create_table_with_datatypes","PHP","Create table with data types","Create a table with example data types.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8/spanner/src/create_table_with_datatypes.php#L26-L69","GoogleCloudPlatform/php-docs-samples","spanner/src/create_table_with_datatypes.php","5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8","L26-L69","use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
-use Google\Cloud\Spanner\Admin\Database\V1\UpdateDatabaseDdlRequest;
+"9","Spanner","v1","1433738","spanner_create_table_with_datatypes","PHP","Create table with data types","Create a table with example data types.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8/spanner/src/admin/archived/create_table_with_datatypes.php#L26-L65","GoogleCloudPlatform/php-docs-samples","spanner/src/admin/archived/create_table_with_datatypes.php","5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8","L26-L65","use Google\Cloud\Spanner\SpannerClient;
 
 /**
  * Creates a table with suported datatypes.
  * Example:
  * ```
- * create_table_with_datatypes($projectId, $instanceId, $databaseId);
+ * create_table_with_datatypes($instanceId, $databaseId);
  * ```
  *
- * @param string $projectId The Google Cloud project ID.
  * @param string $instanceId The Spanner instance ID.
  * @param string $databaseId The Spanner database ID.
  */
-function create_table_with_datatypes(string $projectId, string $instanceId, string $databaseId): void
+function create_table_with_datatypes(string $instanceId, string $databaseId): void
 {
-    $databaseAdminClient = new DatabaseAdminClient();
-    $databaseName = DatabaseAdminClient::databaseName($projectId, $instanceId, $databaseId);
-    $statement = 'CREATE TABLE Venues (
-        VenueId		           INT64 NOT NULL,
-        VenueName              STRING(100),
-        VenueInfo              BYTES(MAX),
-        Capacity               INT64,
-        AvailableDates         ARRAY<DATE>,
-        LastContactDate        DATE,
-        OutdoorVenue           BOOL,
-        PopularityScore        FLOAT64,
-        LastUpdateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true)
-    ) PRIMARY KEY (VenueId)';
-    $request = new UpdateDatabaseDdlRequest([
-        'database' => $databaseName,
-        'statements' => [$statement]
-    ]);
+    $spanner = new SpannerClient();
+    $instance = $spanner->instance($instanceId);
+    $database = $instance->database($databaseId);
 
-    $operation = $databaseAdminClient->updateDatabaseDdl($request);
+    $operation = $database->updateDdl(
+        'CREATE TABLE Venues (
+            VenueId		           INT64 NOT NULL,
+            VenueName              STRING(100),
+            VenueInfo              BYTES(MAX),
+            Capacity               INT64,
+            AvailableDates         ARRAY<DATE>,
+            LastContactDate        DATE,
+            OutdoorVenue           BOOL,
+            PopularityScore        FLOAT64,
+            LastUpdateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true)
+    	) PRIMARY KEY (VenueId)'
+    );
 
     print('Waiting for operation to complete...' . PHP_EOL);
     $operation->pollUntilComplete();
@@ -35670,24 +35673,19 @@ func listDatabaseOperations(ctx context.Context, w io.Writer, db string) error {
 	return nil
 }
 "
-"9","Spanner","v1","1434207","spanner_list_database_operations","JAVA","List database operations","List all operations running on the database and list the percentage complete for each operation.","https://github.com/googleapis/java-spanner/blob/ccb110ad6835557870933c95cfd76580fd317a16/samples/snippets/src/main/java/com/example/spanner/SpannerSample.java#L1711-L1743","googleapis/java-spanner","samples/snippets/src/main/java/com/example/spanner/SpannerSample.java","ccb110ad6835557870933c95cfd76580fd317a16","L1711-L1743","  static void listDatabaseOperations(
-      DatabaseAdminClient dbAdminClient, String projectId, String instanceId) {
+"9","Spanner","v1","1434195","spanner_list_database_operations","JAVA","List database operations","List all operations running on the database and list the percentage complete for each operation.","https://github.com/googleapis/java-spanner/blob/ccb110ad6835557870933c95cfd76580fd317a16/samples/snippets/src/main/java/com/example/spanner/admin/archived/SpannerSample.java#L1722-L1749","googleapis/java-spanner","samples/snippets/src/main/java/com/example/spanner/admin/archived/SpannerSample.java","ccb110ad6835557870933c95cfd76580fd317a16","L1722-L1749","  static void listDatabaseOperations(
+      InstanceAdminClient instanceAdminClient,
+      DatabaseAdminClient dbAdminClient,
+      InstanceId instanceId) {
+    Instance instance = instanceAdminClient.getInstance(instanceId.getInstance());
     // Get optimize restored database operations.
-    com.google.cloud.Timestamp last24Hours = com.google.cloud.Timestamp.ofTimeSecondsAndNanos(
-        TimeUnit.SECONDS.convert(
-            TimeUnit.HOURS.convert(com.google.cloud.Timestamp.now().getSeconds(), TimeUnit.SECONDS)
-                - 24,
-            TimeUnit.HOURS), 0);
+    Timestamp last24Hours = Timestamp.ofTimeSecondsAndNanos(TimeUnit.SECONDS.convert(
+        TimeUnit.HOURS.convert(Timestamp.now().getSeconds(), TimeUnit.SECONDS) - 24,
+        TimeUnit.HOURS), 0);
     String filter = String.format(""(metadata.@type:type.googleapis.com/""
-        + ""google.spanner.admin.database.v1.OptimizeRestoredDatabaseMetadata) AND ""
-        + ""(metadata.progress.start_time > \""%s\"")"", last24Hours);
-    ListDatabaseOperationsRequest listDatabaseOperationsRequest =
-        ListDatabaseOperationsRequest.newBuilder()
-            .setParent(com.google.spanner.admin.instance.v1.InstanceName.of(
-                projectId, instanceId).toString()).setFilter(filter).build();
-    ListDatabaseOperationsPagedResponse pagedResponse
-        = dbAdminClient.listDatabaseOperations(listDatabaseOperationsRequest);
-    for (Operation op : pagedResponse.iterateAll()) {
+                    + ""google.spanner.admin.database.v1.OptimizeRestoredDatabaseMetadata) AND ""
+                    + ""(metadata.progress.start_time > \""%s\"")"", last24Hours);
+    for (Operation op : instance.listDatabaseOperations(Options.filter(filter)).iterateAll()) {
       try {
         OptimizeRestoredDatabaseMetadata metadata =
             op.getMetadata().unpack(OptimizeRestoredDatabaseMetadata.class);
@@ -35741,7 +35739,9 @@ func listDatabaseOperations(ctx context.Context, w io.Writer, db string) error {
   } catch (err) {
     console.error('ERROR:', err);
   }"
-"9","Spanner","v1","1433795","spanner_list_database_operations","PHP","List database operations","List all operations running on the database and list the percentage complete for each operation.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8/spanner/src/admin/archived/list_database_operations.php#L26-L58","GoogleCloudPlatform/php-docs-samples","spanner/src/admin/archived/list_database_operations.php","5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8","L26-L58","use Google\Cloud\Spanner\SpannerClient;
+"9","Spanner","v1","1433794","spanner_list_database_operations","PHP","List database operations","List all operations running on the database and list the percentage complete for each operation.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8/spanner/src/list_database_operations.php#L26-L63","GoogleCloudPlatform/php-docs-samples","spanner/src/list_database_operations.php","5ddf804faa8690e8ba16824c4ca3d6e0431ce4a8","L26-L63","use Google\Cloud\Spanner\Admin\Database\V1\Client\DatabaseAdminClient;
+use Google\Cloud\Spanner\Admin\Database\V1\ListDatabaseOperationsRequest;
+use Google\Cloud\Spanner\Admin\Database\V1\OptimizeRestoredDatabaseMetadata;
 
 /**
  * List all optimize restored database operations in an instance.
@@ -35750,26 +35750,29 @@ func listDatabaseOperations(ctx context.Context, w io.Writer, db string) error {
  * list_database_operations($instanceId);
  * ```
  *
+ * @param string $projectId The Google Cloud project ID.
  * @param string $instanceId The Spanner instance ID.
  */
-function list_database_operations(string $instanceId): void
+function list_database_operations(string $projectId, string $instanceId): void
 {
-    $spanner = new SpannerClient();
-    $instance = $spanner->instance($instanceId);
+    $databaseAdminClient = new DatabaseAdminClient();
+    $parent = DatabaseAdminClient::instanceName($projectId, $instanceId);
 
-    // List the databases that are being optimized after a restore operation.
     $filter = '(metadata.@type:type.googleapis.com/' .
-              'google.spanner.admin.database.v1.OptimizeRestoredDatabaseMetadata)';
+                'google.spanner.admin.database.v1.OptimizeRestoredDatabaseMetadata)';
+    $operations = $databaseAdminClient->listDatabaseOperations(
+        new ListDatabaseOperationsRequest([
+            'parent' => $parent,
+            'filter' => $filter
+        ])
+    );
 
-    $operations = $instance->databaseOperations(['filter' => $filter]);
-
-    foreach ($operations as $operation) {
-        if (!$operation->done()) {
-            $meta = $operation->info()['metadata'];
-            $dbName = basename($meta['name']);
-            $progress = $meta['progress']['progressPercent'];
-            printf('Database %s restored from backup is %d%% optimized.' . PHP_EOL, $dbName, $progress);
-        }
+    foreach ($operations->iterateAllElements() as $operation) {
+        $obj = new OptimizeRestoredDatabaseMetadata();
+        $meta = $operation->getMetadata()->unpack($obj);
+        $progress = $meta->getProgress()->getProgressPercent();
+        $dbName = basename($meta->getName());
+        printf('Database %s restored from backup is %d%% optimized.' . PHP_EOL, $dbName, $progress);
     }
 }"
 "9","Spanner","v1","1474339","spanner_list_database_operations","PYTHON","List database operations","List all operations running on the database and list the percentage complete for each operation.","https://github.com/googleapis/python-spanner/blob/68551c20cd101045f3d3fe948d04b99388f28c26/samples/samples/backup_sample.py#L405-L433","googleapis/python-spanner","samples/samples/backup_sample.py","68551c20cd101045f3d3fe948d04b99388f28c26","L405-L433","def list_database_operations(instance_id):
@@ -40178,8 +40181,8 @@ func queryWithBool(w io.Writer, db string) error {
       }
     }
   }"
-"9","Spanner","v1","1496775","spanner_query_with_bool_parameter","NODEJS","Query with BOOL parameter","Query data by using a BOOL parameter.
-","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/archived/datatypes.js#L210-L264","googleapis/nodejs-spanner","samples/archived/datatypes.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L210-L264","  // Imports the Google Cloud client library.
+"9","Spanner","v1","1496774","spanner_query_with_bool_parameter","NODEJS","Query with BOOL parameter","Query data by using a BOOL parameter.
+","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/datatypes.js#L216-L270","googleapis/nodejs-spanner","samples/datatypes.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L216-L270","  // Imports the Google Cloud client library.
   const {Spanner} = require('@google-cloud/spanner');
 
   /**
@@ -40684,7 +40687,7 @@ func queryWithDate(w io.Writer, db string) error {
       }
     }
   }"
-"9","Spanner","v1","1496760","spanner_query_with_date_parameter","NODEJS","Query with DATE parameter","Query data by using a DATE parameter.","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/datatypes.js#L329-L384","googleapis/nodejs-spanner","samples/datatypes.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L329-L384","  // Imports the Google Cloud client library.
+"9","Spanner","v1","1496759","spanner_query_with_date_parameter","NODEJS","Query with DATE parameter","Query data by using a DATE parameter.","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/archived/datatypes.js#L323-L378","googleapis/nodejs-spanner","samples/archived/datatypes.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L323-L378","  // Imports the Google Cloud client library.
   const {Spanner} = require('@google-cloud/spanner');
 
   /**
@@ -40933,7 +40936,7 @@ func queryWithFloat(w io.Writer, db string) error {
       }
     }
   }"
-"9","Spanner","v1","1496864","spanner_query_with_float_parameter","NODEJS","Query with FLOAT parameter","Query data by using a FLOAT parameter.","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/datatypes.js#L388-L442","googleapis/nodejs-spanner","samples/datatypes.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L388-L442","  // Imports the Google Cloud client library.
+"9","Spanner","v1","1496865","spanner_query_with_float_parameter","NODEJS","Query with FLOAT parameter","Query data by using a FLOAT parameter.","https://github.com/googleapis/nodejs-spanner/blob/cab3f229ccb2189bd5af0c25a3006b553f8a5453/samples/archived/datatypes.js#L382-L436","googleapis/nodejs-spanner","samples/archived/datatypes.js","cab3f229ccb2189bd5af0c25a3006b553f8a5453","L382-L436","  // Imports the Google Cloud client library.
   const {Spanner} = require('@google-cloud/spanner');
 
   /**
@@ -119043,30 +119046,37 @@ function managed_folders_list(string $bucketName): void
         printf('%s bucket has managed folder %s' . PHP_EOL, $bucketName, $folder->getName());
     }
 }"
-"13","Cloud Storage","v1","1453047","storage_control_managed_folder_list","PYTHON","Storage Control List Managed Folders","Storage Control List Managed Folders","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c93accadf3bd29e9c3166676abb2c95564579c5e/storagecontrol/managed_folder_list.py#L17-L42","GoogleCloudPlatform/python-docs-samples","storagecontrol/managed_folder_list.py","c93accadf3bd29e9c3166676abb2c95564579c5e","L17-L42","from google.cloud import storage_control_v2
+"13","Cloud Storage","v1","1515655","storage_control_managed_folder_list","PYTHON","Storage Control List Managed Folders","Storage Control List Managed Folders","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/a0d7585a553b517588006eed0dcac604c865dcd6/storagecontrol/managed_folder_list.py#L17-L49","GoogleCloudPlatform/python-docs-samples","storagecontrol/managed_folder_list.py","a0d7585a553b517588006eed0dcac604c865dcd6","L17-L49","from google.cloud import storage_control_v2
 
 
-def list_managed_folders(bucket_name: str) -> None:
-    # The ID of your GCS bucket
-    # bucket_name = ""your-unique-bucket-name""
+def list_managed_folders(bucket_name: str = ""your-bucket-name"") -> None:
+    """"""Lists all managed folders in a Google Cloud Storage bucket.
 
-    storage_control_client = storage_control_v2.StorageControlClient()
-    # The storage bucket path uses the global access pattern, in which the ""_""
-    # denotes this bucket exists in the global namespace.
-    project_path = storage_control_client.common_project_path(""_"")
-    bucket_path = f""{project_path}/buckets/{bucket_name}""
+    Args:
+        bucket_name: The name of the Google Cloud Storage bucket.
 
-    request = storage_control_v2.ListManagedFoldersRequest(
-        parent=bucket_path,
-    )
+    Returns:
+        None. The function prints the name of each managed folder to the
+        console.
 
-    page_result = storage_control_client.list_managed_folders(request=request)
-    for managed_folder in page_result:
-        print(managed_folder)
+    Example:
+        >>> list_managed_folders(bucket_name=""my-test-bucket"")
+        Managed folders in bucket projects/_/buckets/my-test-bucket:
+            projects/_/buckets/my-test-bucket/managedFolders/folder-one
+            projects/_/buckets/my-test-bucket/managedFolders/folder-two
+    """"""
+    client = storage_control_v2.StorageControlClient()
 
-    print(f""Listed managed folders in bucket {bucket_name}"")
+    # The storage bucket path uses the global access pattern,
+    # in which the ""_"" denotes this bucket exists in the global namespace.
+    GLOBAL_NAMESPACE_PATTERN = ""_""
+    bucket_resource_name = f""projects/{GLOBAL_NAMESPACE_PATTERN}/buckets/{bucket_name}""
 
-"
+    managed_folders = client.list_managed_folders(parent=bucket_resource_name)
+
+    print(f""Managed folders in bucket {bucket_resource_name}:"")
+    for managed_folder in managed_folders:
+        print(f""\t{managed_folder.name}"")"
 "13","Cloud Storage","v1","1455277","storage_control_managed_folder_list","RUBY","Storage Control List Managed Folders","Storage Control List Managed Folders","https://github.com/googleapis/google-cloud-ruby/blob/5aea049571bc22a222a37a6aec4b5f925b8ae6f6/google-cloud-storage-control/samples/storage_control_managed_folder_list.rb#L15-L37","googleapis/google-cloud-ruby","google-cloud-storage-control/samples/storage_control_managed_folder_list.rb","5aea049571bc22a222a37a6aec4b5f925b8ae6f6","L15-L37","def list_managed_folders bucket_name:
   # The ID of your GCS bucket
   # bucket_name = ""your-unique-bucket-name""
@@ -128742,12 +128752,6 @@ echo 'Saved ' . $task->key() . ': ' . $task['description'] . PHP_EOL;"
 
     await datastore.update(entity);
     // Task updated successfully."
-"14","Firestore in Datastore mode","v1","1431524","datastore_update","PHP","Update","Update an entity.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/526cac5f2415b15907828f92a88391ae6afbacfb/datastore/api/src/update.php#L29-L36","GoogleCloudPlatform/php-docs-samples","datastore/api/src/update.php","526cac5f2415b15907828f92a88391ae6afbacfb","L29-L36","    $transaction = $datastore->transaction();
-    $key = $datastore->key('Task', 'sampleTask');
-    $task = $transaction->lookup($key);
-    $task['priority'] = 5;
-    $transaction->update($task);
-    $transaction->commit();"
 "14","Firestore in Datastore mode","v1","1455528","datastore_transactional_update","PHP","Update","Use an update in a transaction.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/d9fcf08c06cae2602c8cf4c77b2f80d70bda3e51/datastore/api/src/transfer_funds.php#L22-L54","GoogleCloudPlatform/php-docs-samples","datastore/api/src/transfer_funds.php","d9fcf08c06cae2602c8cf4c77b2f80d70bda3e51","L22-L54","/**
  * Update two entities in a transaction.
  *
@@ -128779,6 +128783,12 @@ function transfer_funds(
     $transaction->updateBatch([$fromAccount, $toAccount]);
     $transaction->commit();
 }"
+"14","Firestore in Datastore mode","v1","1431524","datastore_update","PHP","Update","Update an entity.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/526cac5f2415b15907828f92a88391ae6afbacfb/datastore/api/src/update.php#L29-L36","GoogleCloudPlatform/php-docs-samples","datastore/api/src/update.php","526cac5f2415b15907828f92a88391ae6afbacfb","L29-L36","    $transaction = $datastore->transaction();
+    $key = $datastore->key('Task', 'sampleTask');
+    $task = $transaction->lookup($key);
+    $task['priority'] = 5;
+    $transaction->update($task);
+    $transaction->commit();"
 "14","Firestore in Datastore mode","v1","71947","datastore_transactional_update","PYTHON","Update","Use an update in a transaction.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/8b72c12d77fe68592552a36f673cb0d9d9806874/datastore/cloud-client/snippets.py#L65-L126,L740-L751","GoogleCloudPlatform/python-docs-samples","datastore/cloud-client/snippets.py","8b72c12d77fe68592552a36f673cb0d9d9806874","L65-L126,L740-L751","    # [START datastore_transactional_retry]
     # [START datastore_transactional_get_or_create]
     # [START datastore_transactional_single_entity_group_read_only]
@@ -128916,6 +128926,12 @@ function transfer_funds(
         task[""done""] = True
 
         client.put(task)"
+"14","Firestore in Datastore mode","v1","141226","datastore_update","RUBY","Update","Update an entity.","https://github.com/googleapis/google-cloud-ruby/blob/0852797d53fb8df7224f4b9b333e0733e99327b4/google-cloud-datastore/samples/sample.rb#L186-L193","googleapis/google-cloud-ruby","google-cloud-datastore/samples/sample.rb","0852797d53fb8df7224f4b9b333e0733e99327b4","L186-L193","  # task_name = ""sampleTask""
+  datastore.transaction do |_tx|
+    task = datastore.find ""Task"", task_name
+    task[""priority""] = 5
+    datastore.save task
+  end"
 "14","Firestore in Datastore mode","v1","1000153","datastore_transactional_update","RUBY","Update","Use an update in a transaction.","https://github.com/googleapis/google-cloud-ruby/blob/319c99475a3734094553f854803a2b0cb60313ec/google-cloud-datastore/samples/sample.rb#L526-L536","googleapis/google-cloud-ruby","google-cloud-datastore/samples/sample.rb","319c99475a3734094553f854803a2b0cb60313ec","L526-L536","def transfer_funds from_key, to_key, amount
   datastore.transaction do |tx|
     from = tx.find from_key
@@ -128925,12 +128941,6 @@ function transfer_funds(
     tx.save from, to
   end
 end"
-"14","Firestore in Datastore mode","v1","141226","datastore_update","RUBY","Update","Update an entity.","https://github.com/googleapis/google-cloud-ruby/blob/0852797d53fb8df7224f4b9b333e0733e99327b4/google-cloud-datastore/samples/sample.rb#L186-L193","googleapis/google-cloud-ruby","google-cloud-datastore/samples/sample.rb","0852797d53fb8df7224f4b9b333e0733e99327b4","L186-L193","  # task_name = ""sampleTask""
-  datastore.transaction do |_tx|
-    task = datastore.find ""Task"", task_name
-    task[""priority""] = 5
-    datastore.save task
-  end"
 "14","Firestore in Datastore mode","v1","611482","datastore_upsert","CSHARP","Upsert","Use an upsert.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/64e6e4a0d0ed75d4d474ce1e7cb02edbeb009408/datastore/api/TaskListTest/DatastoreTest.cs#L202-L204","GoogleCloudPlatform/dotnet-docs-samples","datastore/api/TaskListTest/DatastoreTest.cs","64e6e4a0d0ed75d4d474ce1e7cb02edbeb009408","L202-L204","            _db.Upsert(_sampleTask);"
 "14","Firestore in Datastore mode","v1","137460","datastore_upsert","GO","Upsert","Use an upsert.","https://github.com/GoogleCloudPlatform/golang-samples/blob/cb5809cc565ef7a694d55d158d7f37bb60aa22f3/datastore/snippets/snippet_test.go#L159-L162","GoogleCloudPlatform/golang-samples","datastore/snippets/snippet_test.go","cb5809cc565ef7a694d55d158d7f37bb60aa22f3","L159-L162","	key := datastore.IncompleteKey(""Task"", nil)
 	key, err := client.Put(ctx, key, task)"
@@ -155363,16 +155373,6 @@ public class LoadPartitionedTable {
 
     table = client.get_table(table_id)
     print(""Loaded {} rows to table {}"".format(table.num_rows, table_id))"
-"18","BigQuery","v2","1255216","bigquery_migration_pandas_gbq_query_legacy","PYTHON","Migration Guide: pandas-gbq","Samples for a guide for migrating from pandas-gbq to google-cloud-bigquery","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed/bigquery/pandas-gbq-migration/samples_test.py#L131-L142","GoogleCloudPlatform/python-docs-samples","bigquery/pandas-gbq-migration/samples_test.py","9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed","L131-L142","    import pandas
-
-    sql = """"""
-        SELECT name
-        FROM [bigquery-public-data:usa_names.usa_1910_current]
-        WHERE state = 'TX'
-        LIMIT 100
-    """"""
-
-    df = pandas.read_gbq(sql, dialect=""legacy"")"
 "18","BigQuery","v2","1254626","bigquery_migration_pandas_gbq_query","PYTHON","Migration Guide: pandas-gbq","Samples for a guide for migrating from pandas-gbq to google-cloud-bigquery","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed/bigquery/pandas-gbq-migration/samples_test.py#L60-L75,L78-L80","GoogleCloudPlatform/python-docs-samples","bigquery/pandas-gbq-migration/samples_test.py","9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed","L60-L75,L78-L80","    import pandas
 
     sql = """"""
@@ -155388,6 +155388,16 @@ public class LoadPartitionedTable {
     # Run a Standard SQL query with the project set explicitly
     project_id = ""your-project-id""
     df = pandas.read_gbq(sql, project_id=project_id, dialect=""standard"")"
+"18","BigQuery","v2","1255216","bigquery_migration_pandas_gbq_query_legacy","PYTHON","Migration Guide: pandas-gbq","Samples for a guide for migrating from pandas-gbq to google-cloud-bigquery","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed/bigquery/pandas-gbq-migration/samples_test.py#L131-L142","GoogleCloudPlatform/python-docs-samples","bigquery/pandas-gbq-migration/samples_test.py","9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed","L131-L142","    import pandas
+
+    sql = """"""
+        SELECT name
+        FROM [bigquery-public-data:usa_names.usa_1910_current]
+        WHERE state = 'TX'
+        LIMIT 100
+    """"""
+
+    df = pandas.read_gbq(sql, dialect=""legacy"")"
 "18","BigQuery","v2","4701","bigquery_query_params_named","CSHARP","Named parameters","Run a query with named parameters.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/e2edb01ccedbb8d19c15cc583d1cc1b5fd10fead/bigquery/api/Snippets/QueryWithNamedParameters.cs#L15-L57","GoogleCloudPlatform/dotnet-docs-samples","bigquery/api/Snippets/QueryWithNamedParameters.cs","e2edb01ccedbb8d19c15cc583d1cc1b5fd10fead","L15-L57","
 using Google.Cloud.BigQuery.V2;
 using System;
@@ -165170,22 +165180,22 @@ function create_unwrapped_push_subscription(
     print(f""Push no wrapper subscription created: {subscription}."")
     print(f""Endpoint for subscription is: {endpoint}"")
     print(f""No wrapper configuration for subscription is: {no_wrapper}"")"
-"19","Pub/Sub","v1","1514495","pubsub_create_unwrapped_push_subscription","RUBY","Create a push subscription with payload unwrapping enabled.","Create a push subscription with payload unwrapping enabled.","https://github.com/googleapis/google-cloud-ruby/blob/d9910ce557e38930db74d26c6a81cc996d62bacc/google-cloud-pubsub/samples/pubsub_create_unwrapped_push_subscription.rb#L18-L37","googleapis/google-cloud-ruby","google-cloud-pubsub/samples/pubsub_create_unwrapped_push_subscription.rb","d9910ce557e38930db74d26c6a81cc996d62bacc","L18-L37","  # topic_id          = ""your-topic-id""
+"19","Pub/Sub","v1","1515411","pubsub_create_unwrapped_push_subscription","RUBY","Create a push subscription with payload unwrapping enabled.","Create a push subscription with payload unwrapping enabled.","https://github.com/googleapis/google-cloud-ruby/blob/9aafea67ce5c1ef372ed86140f74ef3531a450d3/google-cloud-pubsub/samples/pubsub_create_unwrapped_push_subscription.rb#L18-L37","googleapis/google-cloud-ruby","google-cloud-pubsub/samples/pubsub_create_unwrapped_push_subscription.rb","9aafea67ce5c1ef372ed86140f74ef3531a450d3","L18-L37","  # topic_id          = ""your-topic-id""
   # subscription_id   = ""your-subscription-id""
   # endpoint          = ""https://your-test-project.appspot.com/push""
 
   pubsub = Google::Cloud::Pubsub.new
-
   subscription_admin = pubsub.subscription_admin
 
-  subscription = subscription_admin.create_subscription name: pubsub.subscription_path(subscription_id),
-                                                        topic: pubsub.topic_path(topic_id),
-                                                        push_config: {
-                                                          push_endpoint: endpoint,
-                                                          no_wrapper: {
-                                                            write_metadata: true
-                                                          }
-                                                        }
+  subscription = subscription_admin.create_subscription \
+    name: pubsub.subscription_path(subscription_id),
+    topic: pubsub.topic_path(topic_id),
+    push_config: {
+      push_endpoint: endpoint,
+      no_wrapper: {
+        write_metadata: true
+      }
+    }
 
   puts ""Unwrapped push subscription #{subscription_id} created."""
 "19","Pub/Sub","v1","1498210","pubsub_create_unwrapped_push_subscription","TYPESCRIPT","Create a push subscription with payload unwrapping enabled.","Create a push subscription with payload unwrapping enabled.","https://github.com/googleapis/nodejs-pubsub/blob/9ad808adb99b6e64c2c4431991721deae14b6400/samples/typescript/createPushSubscriptionNoWrapper.ts#L28-L66","googleapis/nodejs-pubsub","samples/typescript/createPushSubscriptionNoWrapper.ts","9ad808adb99b6e64c2c4431991721deae14b6400","L28-L66","/**
@@ -169657,6 +169667,16 @@ async function deleteSchemaRevision(schemaNameOrId, revisionId) {
         print(f""Deleted a schema revision:\n{schema_path}"")
     except NotFound:
         print(f""{schema_id} not found."")"
+"19","Pub/Sub","v1","1516455","pubsub_delete_schema_revision","RUBY","Delete a revision from a schema","Delete a revision from a schema","https://github.com/googleapis/google-cloud-ruby/blob/9aafea67ce5c1ef372ed86140f74ef3531a450d3/google-cloud-pubsub/samples/pubsub_delete_schema_revision.rb#L18-L29","googleapis/google-cloud-ruby","google-cloud-pubsub/samples/pubsub_delete_schema_revision.rb","9aafea67ce5c1ef372ed86140f74ef3531a450d3","L18-L29","  # schema_id = ""your-schema-id""
+  # revision_id = ""your-revision-id""
+
+  pubsub = Google::Cloud::Pubsub.new
+  schemas = pubsub.schemas
+
+  result = schemas.delete_schema_revision \
+    name: pubsub.schema_path(""#{schema_id}@#{revision_id}"")
+
+  puts ""Schema #{schema_id}@#{revision_id} deleted."""
 "19","Pub/Sub","v1","1498224","pubsub_delete_schema_revision","TYPESCRIPT","Delete a revision from a schema","Delete a revision from a schema","https://github.com/googleapis/nodejs-pubsub/blob/9ad808adb99b6e64c2c4431991721deae14b6400/samples/typescript/deleteSchemaRevision.ts#L28-L57","googleapis/nodejs-pubsub","samples/typescript/deleteSchemaRevision.ts","9ad808adb99b6e64c2c4431991721deae14b6400","L28-L57","/**
  * TODO(developer): Uncomment these variables before running the sample.
  */
@@ -171119,6 +171139,16 @@ function get_schema_revision(string $projectId, string $schemaId, string $schema
         print(f""Got a schema revision:\n{result}"")
     except NotFound:
         print(f""{schema_id} not found."")"
+"19","Pub/Sub","v1","1515453","pubsub_get_schema_revision","RUBY","Get a schema revision","Get a schema revision","https://github.com/googleapis/google-cloud-ruby/blob/9aafea67ce5c1ef372ed86140f74ef3531a450d3/google-cloud-pubsub/samples/pubsub_get_schema_revision.rb#L18-L29","googleapis/google-cloud-ruby","google-cloud-pubsub/samples/pubsub_get_schema_revision.rb","9aafea67ce5c1ef372ed86140f74ef3531a450d3","L18-L29","  # schema_id = ""your-schema-id""
+  # revision_id = ""your-revision-id""
+
+  pubsub = Google::Cloud::Pubsub.new
+  schemas = pubsub.schemas
+
+  schema = schemas.get_schema \
+    name: pubsub.schema_path(""#{schema_id}@#{revision_id}"")
+
+  puts ""Schema #{schema.name} retrieved."""
 "19","Pub/Sub","v1","1498426","pubsub_get_schema_revision","TYPESCRIPT","Get a schema revision","Get a schema revision","https://github.com/googleapis/nodejs-pubsub/blob/9ad808adb99b6e64c2c4431991721deae14b6400/samples/typescript/getSchemaRevision.ts#L28-L55","googleapis/nodejs-pubsub","samples/typescript/getSchemaRevision.ts","9ad808adb99b6e64c2c4431991721deae14b6400","L28-L55","/**
  * TODO(developer): Uncomment this variable before running the sample.
  */
@@ -215465,6 +215495,14 @@ function filter_composing_interleave(
 	return nil
 }
 "
+"33","Bigtable","v2","1497718","bigtable_hw_get_with_filter","JAVA","Read with a filter","Read the most recent value in a given column using a filter.","https://github.com/googleapis/java-bigtable/blob/43c97a3f430ee4ee90d46b3685ae50f13949831c/samples/snippets/src/main/java/com/example/bigtable/HelloWorld.java#L230-L239","googleapis/java-bigtable","samples/snippets/src/main/java/com/example/bigtable/HelloWorld.java","43c97a3f430ee4ee90d46b3685ae50f13949831c","L230-L239","  private void readRowFilter(String tableId, Filter filter) {
+    String rowKey =
+        Base64.getEncoder().encodeToString(""greeting0"".getBytes(StandardCharsets.UTF_8));
+    Row row = dataClient.readRow(TableId.of(tableId), rowKey, filter);
+    printRow(row);
+    System.out.println(""Row filter completed."");
+  }
+"
 "33","Bigtable","v2","1497723","bigtable_reads_filter","JAVA","Read with a filter","Read a row with a filter.","https://github.com/googleapis/java-bigtable/blob/43c97a3f430ee4ee90d46b3685ae50f13949831c/samples/snippets/src/main/java/com/example/bigtable/Reads.java#L244-L271","googleapis/java-bigtable","samples/snippets/src/main/java/com/example/bigtable/Reads.java","43c97a3f430ee4ee90d46b3685ae50f13949831c","L244-L271","  public static void readFilter() {
     // TODO(developer): Replace these variables before running the sample.
     String projectId = ""my-project-id"";
@@ -215489,14 +215527,6 @@ function filter_composing_interleave(
       System.out.println(
           ""Unable to initialize service client, as a network error occurred: \n"" + e.toString());
     }
-  }
-"
-"33","Bigtable","v2","1497718","bigtable_hw_get_with_filter","JAVA","Read with a filter","Read the most recent value in a given column using a filter.","https://github.com/googleapis/java-bigtable/blob/43c97a3f430ee4ee90d46b3685ae50f13949831c/samples/snippets/src/main/java/com/example/bigtable/HelloWorld.java#L230-L239","googleapis/java-bigtable","samples/snippets/src/main/java/com/example/bigtable/HelloWorld.java","43c97a3f430ee4ee90d46b3685ae50f13949831c","L230-L239","  private void readRowFilter(String tableId, Filter filter) {
-    String rowKey =
-        Base64.getEncoder().encodeToString(""greeting0"".getBytes(StandardCharsets.UTF_8));
-    Row row = dataClient.readRow(TableId.of(tableId), rowKey, filter);
-    printRow(row);
-    System.out.println(""Row filter completed."");
   }
 "
 "33","Bigtable","v2","82499","bigtable_reads_filter","NODEJS","Read with a filter","Read a row with a filter.","https://github.com/googleapis/nodejs-bigtable/blob/bd4a2cfe5a40685eb6abdc0d035913ef21efb39f/samples/readSnippets.js#L140-L157","googleapis/nodejs-bigtable","samples/readSnippets.js","bd4a2cfe5a40685eb6abdc0d035913ef21efb39f","L140-L157","      const filter = {
@@ -242757,66 +242787,6 @@ func resizeRegionalDisk(w io.Writer, projectID, region, diskName string, newSize
 	return nil
 }
 "
-"48","Compute Engine","v1","1197450","compute_disk_resize","JAVA","Resize a persistent disk","This sample resizes a persistent disk to a specified size in GB. After you resize the disk, you must also resize the file system so that the operating system can access the additional space.","https://github.com/GoogleCloudPlatform/java-docs-samples/blob/78a94d6000bfa78d61bb5aaae98cc44b9ed98c9e/compute/cloud-client/src/main/java/compute/disks/ResizeDisk.java#L19-L80","GoogleCloudPlatform/java-docs-samples","compute/cloud-client/src/main/java/compute/disks/ResizeDisk.java","78a94d6000bfa78d61bb5aaae98cc44b9ed98c9e","L19-L80","
-import com.google.cloud.compute.v1.DisksClient;
-import com.google.cloud.compute.v1.DisksResizeRequest;
-import com.google.cloud.compute.v1.Operation;
-import com.google.cloud.compute.v1.ResizeDiskRequest;
-import java.io.IOException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-
-public class ResizeDisk {
-
-  public static void main(String[] args)
-      throws IOException, ExecutionException, InterruptedException, TimeoutException {
-    // TODO(developer): Replace these variables before running the sample.
-    // Project ID or project number of the Cloud project you want to use.
-    String projectId = ""your-project-id"";
-
-    // Zone of the disk to be resized.
-    String diskZone = ""us-central1-a"";
-
-    // Name of the disk that you want to resize.
-    String diskName = ""DISK_NAME"";
-
-    // The new size you want to set for the disk in gigabytes.
-    int newSizeGb = 23;
-
-    resizeDisk(projectId, diskZone, diskName, newSizeGb);
-  }
-
-  // Resizes a persistent disk to a specified size in GB. After you resize the disk, you must
-  // also resize the file system so that the operating system can access the additional space.
-  public static void resizeDisk(String projectId, String diskZone, String diskName, int newSizeGb)
-      throws IOException, ExecutionException, InterruptedException, TimeoutException {
-    // Initialize client that will be used to send requests. This client only needs to be created
-    // once, and can be reused for multiple requests. After completing all of your requests, call
-    // the `disksClient.close()` method on the client to safely
-    // clean up any remaining background resources.
-    try (DisksClient disksClient = DisksClient.create()) {
-
-      ResizeDiskRequest resizeDiskRequest = ResizeDiskRequest.newBuilder()
-          .setZone(diskZone)
-          .setDisksResizeRequestResource(DisksResizeRequest.newBuilder()
-              .setSizeGb(newSizeGb)
-              .build())
-          .setDisk(diskName)
-          .setProject(projectId)
-          .build();
-
-      Operation response = disksClient.resizeAsync(resizeDiskRequest)
-          .get(3, TimeUnit.MINUTES);
-
-      if (response.hasError()) {
-        System.out.println(""Resize disk failed! "" + response);
-        return;
-      }
-      System.out.println(""Resize disk - operation status: "" + response.getStatus());
-    }
-  }
-}"
 "48","Compute Engine","v1","1197449","compute_regional_disk_resize","JAVA","Resize a persistent disk","This sample resizes a persistent disk to a specified size in GB. After you resize the disk, you must also resize the file system so that the operating system can access the additional space.","https://github.com/GoogleCloudPlatform/java-docs-samples/blob/78a94d6000bfa78d61bb5aaae98cc44b9ed98c9e/compute/cloud-client/src/main/java/compute/disks/ResizeRegionalDisk.java#L19-L81","GoogleCloudPlatform/java-docs-samples","compute/cloud-client/src/main/java/compute/disks/ResizeRegionalDisk.java","78a94d6000bfa78d61bb5aaae98cc44b9ed98c9e","L19-L81","
 import com.google.cloud.compute.v1.Operation;
 import com.google.cloud.compute.v1.RegionDisksClient;
@@ -242878,6 +242848,166 @@ public class ResizeRegionalDisk {
     }
   }
 }"
+"48","Compute Engine","v1","1197450","compute_disk_resize","JAVA","Resize a persistent disk","This sample resizes a persistent disk to a specified size in GB. After you resize the disk, you must also resize the file system so that the operating system can access the additional space.","https://github.com/GoogleCloudPlatform/java-docs-samples/blob/78a94d6000bfa78d61bb5aaae98cc44b9ed98c9e/compute/cloud-client/src/main/java/compute/disks/ResizeDisk.java#L19-L80","GoogleCloudPlatform/java-docs-samples","compute/cloud-client/src/main/java/compute/disks/ResizeDisk.java","78a94d6000bfa78d61bb5aaae98cc44b9ed98c9e","L19-L80","
+import com.google.cloud.compute.v1.DisksClient;
+import com.google.cloud.compute.v1.DisksResizeRequest;
+import com.google.cloud.compute.v1.Operation;
+import com.google.cloud.compute.v1.ResizeDiskRequest;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+public class ResizeDisk {
+
+  public static void main(String[] args)
+      throws IOException, ExecutionException, InterruptedException, TimeoutException {
+    // TODO(developer): Replace these variables before running the sample.
+    // Project ID or project number of the Cloud project you want to use.
+    String projectId = ""your-project-id"";
+
+    // Zone of the disk to be resized.
+    String diskZone = ""us-central1-a"";
+
+    // Name of the disk that you want to resize.
+    String diskName = ""DISK_NAME"";
+
+    // The new size you want to set for the disk in gigabytes.
+    int newSizeGb = 23;
+
+    resizeDisk(projectId, diskZone, diskName, newSizeGb);
+  }
+
+  // Resizes a persistent disk to a specified size in GB. After you resize the disk, you must
+  // also resize the file system so that the operating system can access the additional space.
+  public static void resizeDisk(String projectId, String diskZone, String diskName, int newSizeGb)
+      throws IOException, ExecutionException, InterruptedException, TimeoutException {
+    // Initialize client that will be used to send requests. This client only needs to be created
+    // once, and can be reused for multiple requests. After completing all of your requests, call
+    // the `disksClient.close()` method on the client to safely
+    // clean up any remaining background resources.
+    try (DisksClient disksClient = DisksClient.create()) {
+
+      ResizeDiskRequest resizeDiskRequest = ResizeDiskRequest.newBuilder()
+          .setZone(diskZone)
+          .setDisksResizeRequestResource(DisksResizeRequest.newBuilder()
+              .setSizeGb(newSizeGb)
+              .build())
+          .setDisk(diskName)
+          .setProject(projectId)
+          .build();
+
+      Operation response = disksClient.resizeAsync(resizeDiskRequest)
+          .get(3, TimeUnit.MINUTES);
+
+      if (response.hasError()) {
+        System.out.println(""Resize disk failed! "" + response);
+        return;
+      }
+      System.out.println(""Resize disk - operation status: "" + response.getStatus());
+    }
+  }
+}"
+"48","Compute Engine","v1","1219803","compute_disk_resize","PYTHON","Resize a persistent disk","This sample resizes a persistent disk to a specified size in GB. After you resize the disk, you must also resize the file system so that the operating system can access the additional space.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/161448f276cd6fbe697c83e2ec55c4828e9143fa/compute/client_library/snippets/disks/resize_disk.py#L23-L124","GoogleCloudPlatform/python-docs-samples","compute/client_library/snippets/disks/resize_disk.py","161448f276cd6fbe697c83e2ec55c4828e9143fa","L23-L124","from __future__ import annotations
+
+import re
+import sys
+from typing import Any
+
+from google.api_core.extended_operation import ExtendedOperation
+from google.cloud import compute_v1
+
+
+def wait_for_extended_operation(
+    operation: ExtendedOperation, verbose_name: str = ""operation"", timeout: int = 300
+) -> Any:
+    """"""
+    Waits for the extended (long-running) operation to complete.
+
+    If the operation is successful, it will return its result.
+    If the operation ends with an error, an exception will be raised.
+    If there were any warnings during the execution of the operation
+    they will be printed to sys.stderr.
+
+    Args:
+        operation: a long-running operation you want to wait on.
+        verbose_name: (optional) a more verbose name of the operation,
+            used only during error and warning reporting.
+        timeout: how long (in seconds) to wait for operation to finish.
+            If None, wait indefinitely.
+
+    Returns:
+        Whatever the operation.result() returns.
+
+    Raises:
+        This method will raise the exception received from `operation.exception()`
+        or RuntimeError if there is no exception set, but there is an `error_code`
+        set for the `operation`.
+
+        In case of an operation taking longer than `timeout` seconds to complete,
+        a `concurrent.futures.TimeoutError` will be raised.
+    """"""
+    result = operation.result(timeout=timeout)
+
+    if operation.error_code:
+        print(
+            f""Error during {verbose_name}: [Code: {operation.error_code}]: {operation.error_message}"",
+            file=sys.stderr,
+            flush=True,
+        )
+        print(f""Operation ID: {operation.name}"", file=sys.stderr, flush=True)
+        raise operation.exception() or RuntimeError(operation.error_message)
+
+    if operation.warnings:
+        print(f""Warnings during {verbose_name}:\n"", file=sys.stderr, flush=True)
+        for warning in operation.warnings:
+            print(f"" - {warning.code}: {warning.message}"", file=sys.stderr, flush=True)
+
+    return result
+
+
+def resize_disk(project_id: str, disk_link: str, new_size_gb: int) -> None:
+    """"""
+    Resizes a persistent disk to a specified size in GB. After you resize the disk, you must
+    also resize the file system so that the operating system can access the additional space.
+
+    Args:
+        project_id: project ID or project number of the Cloud project you want to use.
+        disk_link: a link to the disk you want to resize.
+            This value uses the following format:
+                * https://www.googleapis.com/compute/v1/projects/{project_name}/zones/{zone}/disks/{disk_name}
+                * projects/{project_name}/zones/{zone}/disks/{disk_name}
+                * projects/{project_name}/regions/{region}/disks/{disk_name}
+        new_size_gb: the new size you want to set for the disk in gigabytes.
+    """"""
+    search_results = re.search(
+        r""/projects/[\w_-]+/(?P<area_type>zones|regions)/""
+        r""(?P<area_name>[\w_-]+)/disks/(?P<disk_name>[\w_-]+)"",
+        disk_link,
+    )
+
+    if search_results[""area_type""] == ""regions"":
+        disk_client = compute_v1.RegionDisksClient()
+        request = compute_v1.ResizeRegionDiskRequest()
+        request.region = search_results[""area_name""]
+        request.region_disks_resize_request_resource = (
+            compute_v1.RegionDisksResizeRequest()
+        )
+        request.region_disks_resize_request_resource.size_gb = new_size_gb
+    else:
+        disk_client = compute_v1.DisksClient()
+        request = compute_v1.ResizeDiskRequest()
+        request.zone = search_results[""area_name""]
+        request.disks_resize_request_resource = compute_v1.DisksResizeRequest()
+        request.disks_resize_request_resource.size_gb = new_size_gb
+
+    request.disk = search_results[""disk_name""]
+    request.project = project_id
+
+    operation = disk_client.resize(request)
+    wait_for_extended_operation(operation, ""disk resize"")
+
+"
 "48","Compute Engine","v1","1219807","compute_regional_disk_resize","PYTHON","Resize a persistent disk","This sample resizes a persistent disk to a specified size in GB. After you resize the disk, you must also resize the file system so that the operating system can access the additional space.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/161448f276cd6fbe697c83e2ec55c4828e9143fa/compute/client_library/snippets/disks/resize_disk.py#L22-L125","GoogleCloudPlatform/python-docs-samples","compute/client_library/snippets/disks/resize_disk.py","161448f276cd6fbe697c83e2ec55c4828e9143fa","L22-L125","# [START compute_disk_resize]
 from __future__ import annotations
 
@@ -242980,106 +243110,6 @@ def resize_disk(project_id: str, disk_link: str, new_size_gb: int) -> None:
 
 
 # [END compute_disk_resize]"
-"48","Compute Engine","v1","1219803","compute_disk_resize","PYTHON","Resize a persistent disk","This sample resizes a persistent disk to a specified size in GB. After you resize the disk, you must also resize the file system so that the operating system can access the additional space.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/161448f276cd6fbe697c83e2ec55c4828e9143fa/compute/client_library/snippets/disks/resize_disk.py#L23-L124","GoogleCloudPlatform/python-docs-samples","compute/client_library/snippets/disks/resize_disk.py","161448f276cd6fbe697c83e2ec55c4828e9143fa","L23-L124","from __future__ import annotations
-
-import re
-import sys
-from typing import Any
-
-from google.api_core.extended_operation import ExtendedOperation
-from google.cloud import compute_v1
-
-
-def wait_for_extended_operation(
-    operation: ExtendedOperation, verbose_name: str = ""operation"", timeout: int = 300
-) -> Any:
-    """"""
-    Waits for the extended (long-running) operation to complete.
-
-    If the operation is successful, it will return its result.
-    If the operation ends with an error, an exception will be raised.
-    If there were any warnings during the execution of the operation
-    they will be printed to sys.stderr.
-
-    Args:
-        operation: a long-running operation you want to wait on.
-        verbose_name: (optional) a more verbose name of the operation,
-            used only during error and warning reporting.
-        timeout: how long (in seconds) to wait for operation to finish.
-            If None, wait indefinitely.
-
-    Returns:
-        Whatever the operation.result() returns.
-
-    Raises:
-        This method will raise the exception received from `operation.exception()`
-        or RuntimeError if there is no exception set, but there is an `error_code`
-        set for the `operation`.
-
-        In case of an operation taking longer than `timeout` seconds to complete,
-        a `concurrent.futures.TimeoutError` will be raised.
-    """"""
-    result = operation.result(timeout=timeout)
-
-    if operation.error_code:
-        print(
-            f""Error during {verbose_name}: [Code: {operation.error_code}]: {operation.error_message}"",
-            file=sys.stderr,
-            flush=True,
-        )
-        print(f""Operation ID: {operation.name}"", file=sys.stderr, flush=True)
-        raise operation.exception() or RuntimeError(operation.error_message)
-
-    if operation.warnings:
-        print(f""Warnings during {verbose_name}:\n"", file=sys.stderr, flush=True)
-        for warning in operation.warnings:
-            print(f"" - {warning.code}: {warning.message}"", file=sys.stderr, flush=True)
-
-    return result
-
-
-def resize_disk(project_id: str, disk_link: str, new_size_gb: int) -> None:
-    """"""
-    Resizes a persistent disk to a specified size in GB. After you resize the disk, you must
-    also resize the file system so that the operating system can access the additional space.
-
-    Args:
-        project_id: project ID or project number of the Cloud project you want to use.
-        disk_link: a link to the disk you want to resize.
-            This value uses the following format:
-                * https://www.googleapis.com/compute/v1/projects/{project_name}/zones/{zone}/disks/{disk_name}
-                * projects/{project_name}/zones/{zone}/disks/{disk_name}
-                * projects/{project_name}/regions/{region}/disks/{disk_name}
-        new_size_gb: the new size you want to set for the disk in gigabytes.
-    """"""
-    search_results = re.search(
-        r""/projects/[\w_-]+/(?P<area_type>zones|regions)/""
-        r""(?P<area_name>[\w_-]+)/disks/(?P<disk_name>[\w_-]+)"",
-        disk_link,
-    )
-
-    if search_results[""area_type""] == ""regions"":
-        disk_client = compute_v1.RegionDisksClient()
-        request = compute_v1.ResizeRegionDiskRequest()
-        request.region = search_results[""area_name""]
-        request.region_disks_resize_request_resource = (
-            compute_v1.RegionDisksResizeRequest()
-        )
-        request.region_disks_resize_request_resource.size_gb = new_size_gb
-    else:
-        disk_client = compute_v1.DisksClient()
-        request = compute_v1.ResizeDiskRequest()
-        request.zone = search_results[""area_name""]
-        request.disks_resize_request_resource = compute_v1.DisksResizeRequest()
-        request.disks_resize_request_resource.size_gb = new_size_gb
-
-    request.disk = search_results[""disk_name""]
-    request.project = project_id
-
-    operation = disk_client.resize(request)
-    wait_for_extended_operation(operation, ""disk resize"")
-
-"
 "48","Compute Engine","v1","1438483","compute_resume_instance","GO","Resume a suspended VM","Resume a suspended VM in the specified project and zone.","https://github.com/GoogleCloudPlatform/golang-samples/blob/dd8737fbc60d1ac83da95c98a247bbc1b76bdb40/compute/instances/suspend-resume/resume.go#L17-L80","GoogleCloudPlatform/golang-samples","compute/instances/suspend-resume/resume.go","dd8737fbc60d1ac83da95c98a247bbc1b76bdb40","L17-L80","import (
 	""context""
 	""fmt""
@@ -253378,28 +253408,15 @@ public class SubmitJob {
 
     // Output a success message.
     console.log(`Job finished successfully: ${output}`);"
-"54","Dataproc","v1","1254089","dataproc_submit_job","PYTHON","Submit job","Submits a Spark job to a Dataproc cluster.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed/dataproc/snippets/submit_job.py#L24-L27,L30-L73","GoogleCloudPlatform/python-docs-samples","dataproc/snippets/submit_job.py","9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed","L24-L27,L30-L73","import re
-
-
-from google.cloud import dataproc_v1 as dataproc
-from google.cloud import storage
-
-
-def submit_job(project_id, region, cluster_name):
-    # Create the job client.
-    job_client = dataproc.JobControllerClient(
+"54","Dataproc","v1","1254090","dataproc_submit_job","PYTHON","Submit job","Submits a Spark job to a Dataproc cluster.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed/dataproc/snippets/submit_job_to_cluster.py#L112-L142","GoogleCloudPlatform/python-docs-samples","dataproc/snippets/submit_job_to_cluster.py","9b7c9acbb8f17500bbde1a9c2020496e5d39b8ed","L112-L142","    # Create the job client.
+    job_client = dataproc_v1.JobControllerClient(
         client_options={""api_endpoint"": f""{region}-dataproc.googleapis.com:443""}
     )
 
-    # Create the job config. 'main_jar_file_uri' can also be a
-    # Google Cloud Storage URL.
+    # Create the job config.
     job = {
         ""placement"": {""cluster_name"": cluster_name},
-        ""spark_job"": {
-            ""main_class"": ""org.apache.spark.examples.SparkPi"",
-            ""jar_file_uris"": [""file:///usr/lib/spark/examples/jars/spark-examples.jar""],
-            ""args"": [""1000""],
-        },
+        ""pyspark_job"": {""main_python_file_uri"": f""gs://{gcs_bucket}/{spark_filename}""},
     }
 
     operation = job_client.submit_job_as_operation(
@@ -253407,8 +253424,8 @@ def submit_job(project_id, region, cluster_name):
     )
     response = operation.result()
 
-    # Dataproc job output gets saved to the Google Cloud Storage bucket
-    # allocated to the job. Use a regex to obtain the bucket and blob info.
+    # Dataproc job output is saved to the Cloud Storage bucket
+    # allocated to the job. Use regex to obtain the bucket and blob info.
     matches = re.match(""gs://(.*?)/(.*)"", response.driver_output_resource_uri)
 
     output = (
@@ -253419,9 +253436,7 @@ def submit_job(project_id, region, cluster_name):
         .decode(""utf-8"")
     )
 
-    print(f""Job finished successfully: {output}"")
-
-"
+    print(f""Job finished successfully: {output}\r\n"")"
 "54","Dataproc","v1","1122119","dataproc_update_cluster","PYTHON","Update a cluster","This sample walks a user through updating a Cloud Dataproc cluster using the Python client library.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/43ba3f66be0beb7e179f19977f265d4a337e0555/dataproc/snippets/update_cluster.py#L25-L69","GoogleCloudPlatform/python-docs-samples","dataproc/snippets/update_cluster.py","43ba3f66be0beb7e179f19977f265d4a337e0555","L25-L69","from google.cloud import dataproc_v1 as dataproc
 
 
@@ -262217,6 +262232,48 @@ func languageCodeSearch(w io.Writer, projectID, companyName string, languageCode
 
   puts search_jobs_response.to_json
   search_jobs_response"
+"62","Cloud Talent Solution Job Search","v4","1219908","job_search_list_companies","GO","List companies using client (v4beta1)","List companies using client.","https://github.com/GoogleCloudPlatform/golang-samples/blob/c10ca6f5f2ed0a600f74ab3a1e271a9f345fb787/jobs/v4/howto/list_company_sample.go#L17-L60","GoogleCloudPlatform/golang-samples","jobs/v4/howto/list_company_sample.go","c10ca6f5f2ed0a600f74ab3a1e271a9f345fb787","L17-L60","import (
+	""context""
+	""fmt""
+	""io""
+
+	talent ""cloud.google.com/go/talent/apiv4beta1""
+	""cloud.google.com/go/talent/apiv4beta1/talentpb""
+	""google.golang.org/api/iterator""
+)
+
+// listCompanies lists all companies in the project.
+func listCompanies(w io.Writer, projectID string) error {
+	ctx := context.Background()
+
+	// Initialize a compnayService client.
+	c, err := talent.NewCompanyClient(ctx)
+	if err != nil {
+		return fmt.Errorf(""talent.NewCompanyClient: %w"", err)
+	}
+	defer c.Close()
+
+	// Construct a listCompanies request.
+	req := &talentpb.ListCompaniesRequest{
+		Parent: ""projects/"" + projectID,
+	}
+
+	it := c.ListCompanies(ctx, req)
+
+	for {
+		resp, err := it.Next()
+		if err == iterator.Done {
+			return nil
+		}
+		if err != nil {
+			return fmt.Errorf(""it.Next: %w"", err)
+		}
+		fmt.Fprintf(w, ""Listing company: %q\n"", resp.GetName())
+		fmt.Fprintf(w, ""Display name: %v\n"", resp.GetDisplayName())
+		fmt.Fprintf(w, ""External ID: %v\n"", resp.GetExternalId())
+	}
+}
+"
 "62","Cloud Talent Solution Job Search","v4","1116819","job_search_quick_start_list_companies","GO","List companies using client (v4beta1)","List companies using client.","https://github.com/GoogleCloudPlatform/golang-samples/blob/113b6170743184263ccd94a19935a3878358db8c/jobs/v4/quickstart/main.go#L17-L61","GoogleCloudPlatform/golang-samples","jobs/v4/quickstart/main.go","113b6170743184263ccd94a19935a3878358db8c","L17-L61","import (
 	""context""
 	""fmt""
@@ -262257,48 +262314,6 @@ func main() {
 			return
 		}
 		fmt.Printf(""Company: %v\n"", resp.GetName())
-	}
-}
-"
-"62","Cloud Talent Solution Job Search","v4","1219908","job_search_list_companies","GO","List companies using client (v4beta1)","List companies using client.","https://github.com/GoogleCloudPlatform/golang-samples/blob/c10ca6f5f2ed0a600f74ab3a1e271a9f345fb787/jobs/v4/howto/list_company_sample.go#L17-L60","GoogleCloudPlatform/golang-samples","jobs/v4/howto/list_company_sample.go","c10ca6f5f2ed0a600f74ab3a1e271a9f345fb787","L17-L60","import (
-	""context""
-	""fmt""
-	""io""
-
-	talent ""cloud.google.com/go/talent/apiv4beta1""
-	""cloud.google.com/go/talent/apiv4beta1/talentpb""
-	""google.golang.org/api/iterator""
-)
-
-// listCompanies lists all companies in the project.
-func listCompanies(w io.Writer, projectID string) error {
-	ctx := context.Background()
-
-	// Initialize a compnayService client.
-	c, err := talent.NewCompanyClient(ctx)
-	if err != nil {
-		return fmt.Errorf(""talent.NewCompanyClient: %w"", err)
-	}
-	defer c.Close()
-
-	// Construct a listCompanies request.
-	req := &talentpb.ListCompaniesRequest{
-		Parent: ""projects/"" + projectID,
-	}
-
-	it := c.ListCompanies(ctx, req)
-
-	for {
-		resp, err := it.Next()
-		if err == iterator.Done {
-			return nil
-		}
-		if err != nil {
-			return fmt.Errorf(""it.Next: %w"", err)
-		}
-		fmt.Fprintf(w, ""Listing company: %q\n"", resp.GetName())
-		fmt.Fprintf(w, ""Display name: %v\n"", resp.GetDisplayName())
-		fmt.Fprintf(w, ""External ID: %v\n"", resp.GetExternalId())
 	}
 }
 "
@@ -284562,6 +284577,34 @@ public class FhirResourceSearchGet {
     return credential.refreshAccessToken().getTokenValue();
   }
 }"
+"98","Cloud Healthcare API","v1","580882","healthcare_search_resources_get","NODEJS","Search FHIR resources","Use a GET request or a POST request to search FHIR resources.","https://github.com/GoogleCloudPlatform/nodejs-docs-samples/blob/a0d1c07d92cefa1a509b48a7adcdbe174326eaf3/healthcare/fhir/searchFhirResourcesGet.js#L24-L53","GoogleCloudPlatform/nodejs-docs-samples","healthcare/fhir/searchFhirResourcesGet.js","a0d1c07d92cefa1a509b48a7adcdbe174326eaf3","L24-L53","  // Import google-auth-library for authentication.
+  const {GoogleAuth} = require('google-auth-library');
+
+  const searchFhirResourcesGet = async () => {
+    const auth = new GoogleAuth({
+      scopes: 'https://www.googleapis.com/auth/cloud-platform',
+    });
+    // TODO(developer): uncomment these lines before running the sample
+    // const cloudRegion = 'us-central1';
+    // const projectId = 'adjective-noun-123';
+    // const datasetId = 'my-dataset';
+    // const fhirStoreId = 'my-fhir-store';
+    // const resourceType = 'Patient';
+    const url = `https://healthcare.googleapis.com/v1/projects/${projectId}/locations/${cloudRegion}/datasets/${datasetId}/fhirStores/${fhirStoreId}/fhir/${resourceType}`;
+
+    const params = {};
+    // Specify search filters in a params object. For example, to filter on a
+    // Patient with the last name ""Smith"", set resourceType to ""Patient"" and
+    // specify the following params:
+    // params = {'family:exact' : 'Smith'};
+    const client = await auth.getClient();
+    const response = await client.request({url, method: 'GET', params});
+    const resources = response.data.entry;
+    console.log(`Resources found: ${resources.length}`);
+    console.log(JSON.stringify(resources, null, 2));
+  };
+
+  searchFhirResourcesGet();"
 "98","Cloud Healthcare API","v1","580883","healthcare_search_resources_post","NODEJS","Search FHIR resources","Use a GET request or a POST request to search FHIR resources.","https://github.com/GoogleCloudPlatform/nodejs-docs-samples/blob/a0d1c07d92cefa1a509b48a7adcdbe174326eaf3/healthcare/fhir/searchFhirResourcesPost.js#L24-L55","GoogleCloudPlatform/nodejs-docs-samples","healthcare/fhir/searchFhirResourcesPost.js","a0d1c07d92cefa1a509b48a7adcdbe174326eaf3","L24-L55","  // Import google-auth-library for authentication.
   const {GoogleAuth} = require('google-auth-library');
 
@@ -284592,34 +284635,67 @@ public class FhirResourceSearchGet {
   };
 
   searchFhirResourcesPost();"
-"98","Cloud Healthcare API","v1","580882","healthcare_search_resources_get","NODEJS","Search FHIR resources","Use a GET request or a POST request to search FHIR resources.","https://github.com/GoogleCloudPlatform/nodejs-docs-samples/blob/a0d1c07d92cefa1a509b48a7adcdbe174326eaf3/healthcare/fhir/searchFhirResourcesGet.js#L24-L53","GoogleCloudPlatform/nodejs-docs-samples","healthcare/fhir/searchFhirResourcesGet.js","a0d1c07d92cefa1a509b48a7adcdbe174326eaf3","L24-L53","  // Import google-auth-library for authentication.
-  const {GoogleAuth} = require('google-auth-library');
+"98","Cloud Healthcare API","v1","1219511","healthcare_search_resources_get","PYTHON","Search FHIR resources","Use a GET request or a POST request to search FHIR resources.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/5a6587f40a7df2b2b97ad116b8f8396f7aa5eef7/healthcare/api-client/v1/fhir/fhir_resources.py#L780-L842","GoogleCloudPlatform/python-docs-samples","healthcare/api-client/v1/fhir/fhir_resources.py","5a6587f40a7df2b2b97ad116b8f8396f7aa5eef7","L780-L842","def search_resources_get(
+    project_id,
+    location,
+    dataset_id,
+    fhir_store_id,
+    resource_type,
+):
+    """"""
+    Uses the searchResources GET method to search for resources in the given FHIR store.
 
-  const searchFhirResourcesGet = async () => {
-    const auth = new GoogleAuth({
-      scopes: 'https://www.googleapis.com/auth/cloud-platform',
-    });
-    // TODO(developer): uncomment these lines before running the sample
-    // const cloudRegion = 'us-central1';
-    // const projectId = 'adjective-noun-123';
-    // const datasetId = 'my-dataset';
-    // const fhirStoreId = 'my-fhir-store';
-    // const resourceType = 'Patient';
-    const url = `https://healthcare.googleapis.com/v1/projects/${projectId}/locations/${cloudRegion}/datasets/${datasetId}/fhirStores/${fhirStoreId}/fhir/${resourceType}`;
+    See https://github.com/GoogleCloudPlatform/python-docs-samples/tree/main/healthcare/api-client/v1/fhir
+    before running the sample.""""""
+    # Imports Python's built-in ""os"" module
+    import os
 
-    const params = {};
-    // Specify search filters in a params object. For example, to filter on a
-    // Patient with the last name ""Smith"", set resourceType to ""Patient"" and
-    // specify the following params:
-    // params = {'family:exact' : 'Smith'};
-    const client = await auth.getClient();
-    const response = await client.request({url, method: 'GET', params});
-    const resources = response.data.entry;
-    console.log(`Resources found: ${resources.length}`);
-    console.log(JSON.stringify(resources, null, 2));
-  };
+    # Imports the google.auth.transport.requests transport
+    from google.auth.transport import requests
 
-  searchFhirResourcesGet();"
+    # Imports a module to allow authentication using a service account
+    from google.oauth2 import service_account
+
+    # Gets credentials from the environment.
+    credentials = service_account.Credentials.from_service_account_file(
+        os.environ[""GOOGLE_APPLICATION_CREDENTIALS""]
+    )
+    scoped_credentials = credentials.with_scopes(
+        [""https://www.googleapis.com/auth/cloud-platform""]
+    )
+    # Creates a requests Session object with the credentials.
+    session = requests.AuthorizedSession(scoped_credentials)
+
+    # URL to the Cloud Healthcare API endpoint and version
+    base_url = ""https://healthcare.googleapis.com/v1""
+
+    # TODO(developer): Uncomment these lines and replace with your values.
+    # project_id = 'my-project'  # replace with your GCP project ID
+    # location = 'us-central1'  # replace with the parent dataset's location
+    # dataset_id = 'my-dataset'  # replace with the parent dataset's ID
+    # fhir_store_id = 'my-fhir-store' # replace with the FHIR store ID
+    # resource_type = 'Patient'  # replace with the FHIR resource type
+    url = f""{base_url}/projects/{project_id}/locations/{location}""
+
+    resource_path = ""{}/datasets/{}/fhirStores/{}/fhir/{}"".format(
+        url, dataset_id, fhir_store_id, resource_type
+    )
+
+    response = session.get(resource_path)
+    response.raise_for_status()
+
+    resources = response.json()
+
+    print(
+        ""Using GET request, found a total of {} {} resources:"".format(
+            resources[""total""], resource_type
+        )
+    )
+    print(json.dumps(resources, indent=2))
+
+    return resources
+
+"
 "98","Cloud Healthcare API","v1","1219414","healthcare_search_resources_post","PYTHON","Search FHIR resources","Use a GET request or a POST request to search FHIR resources.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/5a6587f40a7df2b2b97ad116b8f8396f7aa5eef7/healthcare/api-client/v1/fhir/fhir_resources.py#L845-L908","GoogleCloudPlatform/python-docs-samples","healthcare/api-client/v1/fhir/fhir_resources.py","5a6587f40a7df2b2b97ad116b8f8396f7aa5eef7","L845-L908","def search_resources_post(project_id, location, dataset_id, fhir_store_id):
     """"""
     Searches for resources in the given FHIR store. Uses the
@@ -284677,67 +284753,6 @@ public class FhirResourceSearchGet {
         )
     )
 
-    print(json.dumps(resources, indent=2))
-
-    return resources
-
-"
-"98","Cloud Healthcare API","v1","1219511","healthcare_search_resources_get","PYTHON","Search FHIR resources","Use a GET request or a POST request to search FHIR resources.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/5a6587f40a7df2b2b97ad116b8f8396f7aa5eef7/healthcare/api-client/v1/fhir/fhir_resources.py#L780-L842","GoogleCloudPlatform/python-docs-samples","healthcare/api-client/v1/fhir/fhir_resources.py","5a6587f40a7df2b2b97ad116b8f8396f7aa5eef7","L780-L842","def search_resources_get(
-    project_id,
-    location,
-    dataset_id,
-    fhir_store_id,
-    resource_type,
-):
-    """"""
-    Uses the searchResources GET method to search for resources in the given FHIR store.
-
-    See https://github.com/GoogleCloudPlatform/python-docs-samples/tree/main/healthcare/api-client/v1/fhir
-    before running the sample.""""""
-    # Imports Python's built-in ""os"" module
-    import os
-
-    # Imports the google.auth.transport.requests transport
-    from google.auth.transport import requests
-
-    # Imports a module to allow authentication using a service account
-    from google.oauth2 import service_account
-
-    # Gets credentials from the environment.
-    credentials = service_account.Credentials.from_service_account_file(
-        os.environ[""GOOGLE_APPLICATION_CREDENTIALS""]
-    )
-    scoped_credentials = credentials.with_scopes(
-        [""https://www.googleapis.com/auth/cloud-platform""]
-    )
-    # Creates a requests Session object with the credentials.
-    session = requests.AuthorizedSession(scoped_credentials)
-
-    # URL to the Cloud Healthcare API endpoint and version
-    base_url = ""https://healthcare.googleapis.com/v1""
-
-    # TODO(developer): Uncomment these lines and replace with your values.
-    # project_id = 'my-project'  # replace with your GCP project ID
-    # location = 'us-central1'  # replace with the parent dataset's location
-    # dataset_id = 'my-dataset'  # replace with the parent dataset's ID
-    # fhir_store_id = 'my-fhir-store' # replace with the FHIR store ID
-    # resource_type = 'Patient'  # replace with the FHIR resource type
-    url = f""{base_url}/projects/{project_id}/locations/{location}""
-
-    resource_path = ""{}/datasets/{}/fhirStores/{}/fhir/{}"".format(
-        url, dataset_id, fhir_store_id, resource_type
-    )
-
-    response = session.get(resource_path)
-    response.raise_for_status()
-
-    resources = response.json()
-
-    print(
-        ""Using GET request, found a total of {} {} resources:"".format(
-            resources[""total""], resource_type
-        )
-    )
     print(json.dumps(resources, indent=2))
 
     return resources
@@ -311602,17 +311617,14 @@ public class DeleteRegionalSecretWithEtag {
     }
   }
 }"
-"311","Secret Manager","v1","1481466","secretmanager_delete_regional_secret_with_etag","RUBY","Delete regional secret with Etag","Deletes a regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/delete_regional_secret_with_etag.rb#L15-L43","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/delete_regional_secret_with_etag.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L43","require ""google/cloud/secret_manager""
+"311","Secret Manager","v1","1481467","secretmanager_delete_regional_secret_with_etag","RUBY","Delete regional secret with Etag","Deletes a regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L125-L150","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L125-L150","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
+  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
+  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
+  # etag        = ""YOUR-ETAG-ASSOCIATED-WITH-SECRET""  # (e.g. ""\""1234\"""")
 
-##
-# Delete a regional secret with the passing etag and name
-#
-# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
-# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
-# @param secret_id [String] Your secret name (e.g. ""my-secret"")
-# @param etag [String] The e-tag associated with the secret (e.g. ""\""1234\"""")
-#
-def delete_regional_secret_with_etag project_id:, location_id:, secret_id:, etag:
+  # Require the Secret Manager client library.
+  require ""google/cloud/secret_manager""
+
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -311623,12 +311635,12 @@ def delete_regional_secret_with_etag project_id:, location_id:, secret_id:, etag
 
   # Build the resource name of the secret.
   name = client.secret_path project: project_id, location: location_id, secret: secret_id
+
   # Delete the secret.
   client.delete_secret name: name, etag: etag
 
   # Print a success message.
-  puts ""Deleted regional secret #{name}""
-end"
+  puts ""Deleted regional secret #{name}"""
 "311","Secret Manager","v1","24884","secretmanager_delete_secret","CSHARP","Delete secret","Deletes a secret.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/0344766808a2d579454a39781aa7c0c03b2f9c06/secretmanager/api/SecretManager.Samples/DeleteSecret.cs#L17-L36","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/DeleteSecret.cs","0344766808a2d579454a39781aa7c0c03b2f9c06","L17-L36","
 using Google.Cloud.SecretManager.V1;
 
@@ -312315,14 +312327,17 @@ function destroy_regional_secret_version(
     // Print a success message.
     printf('Destroyed secret version: %s', $response->getName());
 }"
-"311","Secret Manager","v1","1481475","secretmanager_destroy_regional_secret_version","RUBY","Destroy regional secret version","Destroy a version of regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L219-L249","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L219-L249","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
-  # version_id  = ""YOUR-VERSION""               # (e.g. ""5"" or ""latest"")
+"311","Secret Manager","v1","1481474","secretmanager_destroy_regional_secret_version","RUBY","Destroy regional secret version","Destroy a version of regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/destroy_regional_secret_version.rb#L15-L49","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/destroy_regional_secret_version.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L49","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Destroy a regional secret version
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+# @param version_id [String] The version (e.g. ""5"" or ""latest"")
+#
+def destroy_regional_secret_version project_id:, location_id:, secret_id:, version_id:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -312331,7 +312346,7 @@ function destroy_regional_secret_version(
     config.endpoint = api_endpoint
   end
 
-  # Build the resource name of the secret version.
+  # Build the resource name of the regional secret version.
   name = client.secret_version_path(
     project:        project_id,
     location:       location_id,
@@ -312343,7 +312358,8 @@ function destroy_regional_secret_version(
   response = client.destroy_secret_version name: name
 
   # Print a success message.
-  puts ""Destroyed regional secret version: #{response.name}"""
+  puts ""Destroyed regional secret version: #{response.name}""
+end"
 "311","Secret Manager","v1","1488847","secretmanager_destroy_regional_secret_version_with_etag","CSHARP","Destroy regional secret version with etag","Destroys a version of a regional secret with Etag","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/DestroyRegionalSecretVersionWithEtag.cs#L17-L51","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/DestroyRegionalSecretVersionWithEtag.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L51","
 using Google.Cloud.SecretManager.V1;
 
@@ -312476,15 +312492,18 @@ public class DestroyRegionalSecretVersionWithEtag {
     }
   }
 }"
-"311","Secret Manager","v1","1481460","secretmanager_destroy_regional_secret_version_with_etag","RUBY","Destroy regional secret version with etag","Destroys a version of a regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L182-L213","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L182-L213","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""         # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION""        # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""                    # (e.g. ""my-secret"")
-  # version_id  = ""YOUR-VERSION""                      # (e.g. ""5"" or ""latest"")
-  # etag        = ""YOUR-ETAG-ASSOCIATED-WITH-SECRET""  # (e.g. ""\""1234\"""")
+"311","Secret Manager","v1","1481461","secretmanager_destroy_regional_secret_version_with_etag","RUBY","Destroy regional secret version with etag","Destroys a version of a regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/destroy_regional_secret_version_with_etag.rb#L15-L50","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/destroy_regional_secret_version_with_etag.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L50","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Destroy a regional secret version with the given etag and name
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+# @param version_id [String] The version (e.g. ""5"" or ""latest"")
+# @param etag [String] The e-tag associated with the secret (e.g. ""\""1234\"""")
+#
+def destroy_regional_secret_version_with_etag project_id:, location_id:, secret_id:, version_id:, etag:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -312493,7 +312512,7 @@ public class DestroyRegionalSecretVersionWithEtag {
     config.endpoint = api_endpoint
   end
 
-  # Build the resource name of the secret version.
+  # Build the resource name of the regional secret version.
   name = client.secret_version_path(
     project:        project_id,
     location:       location_id,
@@ -312505,7 +312524,8 @@ public class DestroyRegionalSecretVersionWithEtag {
   response = client.destroy_secret_version name: name, etag: etag
 
   # Print a success message.
-  puts ""Destroyed regional secret version: #{response.name}"""
+  puts ""Destroyed regional secret version: #{response.name}""
+end"
 "311","Secret Manager","v1","54422","secretmanager_destroy_secret_version","CSHARP","Destroy secret version","Destroys one of the versions of a secret.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/0344766808a2d579454a39781aa7c0c03b2f9c06/secretmanager/api/SecretManager.Samples/DestroySecretVersion.cs#L17-L37","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/DestroySecretVersion.cs","0344766808a2d579454a39781aa7c0c03b2f9c06","L17-L37","
 using Google.Cloud.SecretManager.V1;
 
@@ -313812,15 +313832,18 @@ public class EnableRegionalSecretVersionWithEtag {
     }
   }
 }"
-"311","Secret Manager","v1","1481488","secretmanager_enable_regional_secret_version_with_etag","RUBY","Enable regional secret version with Etag","Enable version of a regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L330-L361","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L330-L361","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
-  # version_id  = ""YOUR-VERSION""               # (e.g. ""5"" or ""latest"")
-  # etag        = ""YOUR-ETAG-ASSOCIATED-WITH-SECRET""  # (e.g. ""\""1234\"""")
+"311","Secret Manager","v1","1481489","secretmanager_enable_regional_secret_version_with_etag","RUBY","Enable regional secret version with Etag","Enable version of a regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/enable_regional_secret_version_with_etag.rb#L15-L50","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/enable_regional_secret_version_with_etag.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L50","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Enable a regional secret version with the given etag and name
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+# @param version_id [String] The version (e.g. ""5"" or ""latest"")
+# @param etag [String] The e-tag associated with the secret (e.g. ""\""1234\"""")
+#
+def enable_regional_secret_version_with_etag project_id:, location_id:, secret_id:, version_id:, etag:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -313841,7 +313864,8 @@ public class EnableRegionalSecretVersionWithEtag {
   response = client.enable_secret_version name: name, etag: etag
 
   # Print a success message.
-  puts ""Enabled regional secret version: #{response.name}"""
+  puts ""Enabled regional secret version: #{response.name}""
+end"
 "311","Secret Manager","v1","116876","secretmanager_enable_secret_version","CSHARP","Enable secret version","Makes a specific version of a secret accessible.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/0344766808a2d579454a39781aa7c0c03b2f9c06/secretmanager/api/SecretManager.Samples/EnableSecretVersion.cs#L17-L37","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/EnableSecretVersion.cs","0344766808a2d579454a39781aa7c0c03b2f9c06","L17-L37","
 using Google.Cloud.SecretManager.V1;
 
@@ -314205,14 +314229,17 @@ function get_regional_secret_version(
     // Print a success message.
     printf('Got secret version %s with state %s', $response->getName(), $state);
 }"
-"311","Secret Manager","v1","1481504","secretmanager_get_regional_secret_version","RUBY","Get Regional secret version","Gets the version of a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L433-L466","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L433-L466","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
-  # version_id  = ""YOUR-VERSION""               # (e.g. ""5"" or ""latest"")
+"311","Secret Manager","v1","1481503","secretmanager_get_regional_secret_version","RUBY","Get Regional secret version","Gets the version of a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/get_regional_secret_version.rb#L15-L52","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/get_regional_secret_version.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L52","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Get a regional secret version and its metadata
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+# @param version_id [String] The version (e.g. ""5"" or ""latest"")
+#
+def get_regional_secret_version project_id:, location_id:, secret_id:, version_id:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -314236,7 +314263,8 @@ function get_regional_secret_version(
   state = version.state.to_s.downcase
 
   # Print a success message.
-  puts ""Got regional secret version #{version.name} with state #{state}"""
+  puts ""Got regional secret version #{version.name} with state #{state}""
+end"
 "311","Secret Manager","v1","1488827","secretmanager_get_regional_secret","CSHARP","Get regional secret","Gets the regional secret","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/GetRegionalSecret.cs#L17-L43","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/GetRegionalSecret.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L43","
 using Google.Cloud.SecretManager.V1;
 
@@ -315897,17 +315925,14 @@ function regional_iam_revoke_access(string $projectId, string $locationId, strin
     // Print out a success message.
     printf('Updated IAM policy for %s', $secretId);
 }"
-"311","Secret Manager","v1","1481478","secretmanager_iam_revoke_access_with_regional_secret","RUBY","IAM revoke access with regional secret","Revokes access of an IAM for a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/iam_revoke_access_regional.rb#L15-L54","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/iam_revoke_access_regional.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L54","require ""google/cloud/secret_manager""
+"311","Secret Manager","v1","1481479","secretmanager_iam_revoke_access_with_regional_secret","RUBY","IAM revoke access with regional secret","Revokes access of an IAM for a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L512-L547","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L512-L547","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
+  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
+  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
+  # member      = ""USER-OR-ACCOUNT""            # (e.g. ""user:foo@example.com"")
 
-##
-# Update the IAM policy of regional secret to revoke access for a user
-#
-# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
-# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
-# @param secret_id [String] Your secret name (e.g. ""my-secret"")
-# @param member [String] User or account (e.g. ""user:foo@example.com"")
-#
-def iam_revoke_access_regional project_id:, location_id:, secret_id:, member:
+  # Require the Secret Manager client library.
+  require ""google/cloud/secret_manager""
+
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -315930,11 +315955,10 @@ def iam_revoke_access_regional project_id:, location_id:, secret_id:, member:
   end
 
   # Update IAM policy
-  client.set_iam_policy resource: name, policy: policy
+  new_policy = client.set_iam_policy resource: name, policy: policy
 
   # Print a success message.
-  puts ""Updated regional IAM policy for #{secret_id}""
-end"
+  puts ""Updated regional IAM policy for #{secret_id}"""
 "311","Secret Manager","v1","1488842","secretmanager_list_regional_secrets","CSHARP","List regional secret","Lists all the regional secret","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/ListRegionalSecrets.cs#L17-L50","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/ListRegionalSecrets.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L50","
 using Google.Api.Gax.ResourceNames;
 using Google.Cloud.SecretManager.V1;
@@ -316124,12 +316148,15 @@ function list_regional_secrets(string $projectId, string $locationId): void
         printf('Found secret %s', $secret->getName());
     }
 }"
-"311","Secret Manager","v1","1481472","secretmanager_list_regional_secrets","RUBY","List regional secret","Lists all the regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L647-L672","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L647-L672","  # project_id = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
+"311","Secret Manager","v1","1481473","secretmanager_list_regional_secrets","RUBY","List regional secret","Lists all the regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/list_regional_secrets.rb#L15-L44","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/list_regional_secrets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L44","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# List regional secrets in a project
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your secret location (e.g. ""us-west1"")
+#
+def list_regional_secrets project_id:, location_id:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -316147,7 +316174,8 @@ function list_regional_secrets(string $projectId, string $locationId): void
   # Print out all secrets.
   list.each do |secret|
     puts ""Got regional secret #{secret.name}""
-  end"
+  end
+end"
 "311","Secret Manager","v1","1488839","secretmanager_list_regional_secret_versions","CSHARP","List regional secret version","List all the versions of a regional secret","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/ListRegionalSecretVersions.cs#L17-L53","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/ListRegionalSecretVersions.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L53","
 using Google.Cloud.SecretManager.V1;
 using System;
@@ -316347,13 +316375,16 @@ function list_regional_secret_versions(string $projectId, string $locationId, st
         printf('Found secret version %s', $version->getName());
     }
 }"
-"311","Secret Manager","v1","1481485","secretmanager_list_regional_secret_versions","RUBY","List regional secret version","List all the versions of a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L586-L612","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L586-L612","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
+"311","Secret Manager","v1","1481484","secretmanager_list_regional_secret_versions","RUBY","List regional secret version","List all the versions of a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/list_regional_secret_versions.rb#L15-L45","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/list_regional_secret_versions.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L45","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# List versions for a regional secret
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+#
+def list_regional_secret_versions project_id:, location_id:, secret_id:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -316371,7 +316402,8 @@ function list_regional_secret_versions(string $projectId, string $locationId, st
   # List all secret versions.
   list.each do |version|
     puts ""Got regional secret version #{version.name}""
-  end"
+  end
+end"
 "311","Secret Manager","v1","1488836","secretmanager_list_regional_secret_versions_with_filter","CSHARP","List regional secret version with filter","Lists all the versions of a secret with filter","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/ListRegionalSecretVersionsWithFilter.cs#L17-L60","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/ListRegionalSecretVersionsWithFilter.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L60","
 using Google.Cloud.SecretManager.V1;
 using System;
@@ -316536,18 +316568,16 @@ public class ListRegionalSecretVersionsWithFilter {
     }
   }
 }"
-"311","Secret Manager","v1","1481462","secretmanager_list_regional_secret_versions_with_filter","RUBY","List regional secret version with filter","Lists all the versions of a secret with filter","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/list_regional_secret_versions_with_filter.rb#L15-L47","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/list_regional_secret_versions_with_filter.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L47","require ""google/cloud/secret_manager""
+"311","Secret Manager","v1","1481463","secretmanager_list_regional_secret_versions_with_filter","RUBY","List regional secret version with filter","Lists all the versions of a secret with filter","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L553-L582","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L553-L582","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
+  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
+  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
+  # filter      = ""YOUR-FILTER-TO-APPLY""       # (e.g. ""create_time>2024-01-01T00:00:00Z"")
+  # Note : See https://cloud.google.com/secret-manager/docs/filtering for filter syntax and examples.
 
-##
-# List versions for a regional secret
-#
-# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
-# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
-# @param secret_id [String] Your secret name (e.g. ""my-secret"")
-# @param filter [String] Your filter to be applied (e.g. ""create_time>2021-01-01T00:00:00Z"")
-# Note : See https://cloud.google.com/secret-manager/docs/filtering for filter syntax and examples.
-#
-def list_regional_secret_versions_with_filter project_id:, location_id:, secret_id:, filter:
+
+  # Require the Secret Manager client library.
+  require ""google/cloud/secret_manager""
+
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -316565,8 +316595,7 @@ def list_regional_secret_versions_with_filter project_id:, location_id:, secret_
   # List all secret versions.
   list.each do |version|
     puts ""Got regional secret version #{version.name}""
-  end
-end"
+  end"
 "311","Secret Manager","v1","1488833","secretmanager_list_regional_secrets_with_filter","CSHARP","List regional secrets with filter","Lists all the regional secret with filter","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/ListRegionalSecretsWithFilter.cs#L17-L58","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/ListRegionalSecretsWithFilter.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L58","
 using Google.Api.Gax.ResourceNames;
 using Google.Cloud.SecretManager.V1;
@@ -316722,17 +316751,14 @@ public class ListRegionalSecretsWithFilter {
     }
   }
 }"
-"311","Secret Manager","v1","1481483","secretmanager_list_regional_secrets_with_filter","RUBY","List regional secrets with filter","Lists all the regional secret with filter","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/list_regional_secrets_with_filter.rb#L15-L46","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/list_regional_secrets_with_filter.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L46","require ""google/cloud/secret_manager""
+"311","Secret Manager","v1","1481482","secretmanager_list_regional_secrets_with_filter","RUBY","List regional secrets with filter","Lists all the regional secret with filter","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L616-L643","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L616-L643","  # project_id = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
+  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
+  # filter      = ""YOUR-FILTER-TO-APPLY""       # (e.g. ""create_time>2024-01-01T00:00:00Z"")
+  # Note : See https://cloud.google.com/secret-manager/docs/filtering for filter syntax and examples.
 
-##
-# List regional secrets in a project
-#
-# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
-# @param location_id [String] Your secret location (e.g. ""us-west1"")
-# @param filter [String] Your filter to be applied (e.g. ""create_time>2021-01-01T00:00:00Z"")
-# Note : See https://cloud.google.com/secret-manager/docs/filtering for filter syntax and examples.
-#
-def list_regional_secrets_with_filter project_id:, location_id:, filter:
+  # Require the Secret Manager client library.
+  require ""google/cloud/secret_manager""
+
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -316750,8 +316776,7 @@ def list_regional_secrets_with_filter project_id:, location_id:, filter:
   # Print out all secrets.
   list.each do |secret|
     puts ""Got regional secret #{secret.name}""
-  end
-end"
+  end"
 "311","Secret Manager","v1","70991","secretmanager_list_secret_versions","CSHARP","List secret versions","Lists all versions of a secret.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/0344766808a2d579454a39781aa7c0c03b2f9c06/secretmanager/api/SecretManager.Samples/ListSecretVersions.cs#L17-L38","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/ListSecretVersions.cs","0344766808a2d579454a39781aa7c0c03b2f9c06","L17-L38","
 using Google.Cloud.SecretManager.V1;
 
@@ -318392,13 +318417,16 @@ function update_regional_secret(string $projectId, string $locationId, string $s
     // Print the upated secret.
     printf('Updated secret: %s', $response->getName());
 }"
-"311","Secret Manager","v1","1481498","secretmanager_update_regional_secret","RUBY","Update regional secret","Updates a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L676-L710","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L676-L710","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
+"311","Secret Manager","v1","1481499","secretmanager_update_regional_secret","RUBY","Update regional secret","Updates a regional secret","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/update_regional_secret.rb#L15-L54","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/update_regional_secret.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L54","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Update a regional secret's labels
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+#
+def update_regional_secret project_id:, location_id:, secret_id:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -318423,8 +318451,10 @@ function update_regional_secret(string $projectId, string $locationId, string $s
     }
   )
 
-  # Print the updated secret name.
-  puts ""Updated regional secret: #{secret.name}"""
+  # Print the updated secret name and the new label value.
+  puts ""Updated regional secret: #{secret.name}""
+  puts ""New label: #{secret.labels['secretmanager']}""
+end"
 "311","Secret Manager","v1","1488840","secretmanager_update_regional_secret_with_etag","CSHARP","Update regional secret with Etag","Updates the regional secret with Etag","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/UpdateRegionalSecretWithEtag.cs#L17-L53","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/UpdateRegionalSecretWithEtag.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L53","
 using Google.Cloud.SecretManager.V1;
 using Google.Protobuf.WellKnownTypes;
@@ -318572,15 +318602,17 @@ public class UpdateRegionalSecretWithEtag {
     }
   }
 }"
-"311","Secret Manager","v1","1481491","secretmanager_update_regional_secret_with_etag","RUBY","Update regional secret with Etag","Updates the regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L756-L793","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L756-L793","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""         # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION""        # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""                    # (e.g. ""my-secret"")
-  # etag        = ""YOUR-ETAG-ASSOCIATED-WITH-SECRET""  # (e.g. ""\""1234\"""")
+"311","Secret Manager","v1","1481490","secretmanager_update_regional_secret_with_etag","RUBY","Update regional secret with Etag","Updates the regional secret with Etag","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/update_regional_secret_with_etag.rb#L15-L56","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/update_regional_secret_with_etag.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L56","require ""google/cloud/secret_manager""
 
-
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Update a regional secret's labels with the given etag and anme
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+# @param etag [String] The e-tag associated with the secret (e.g. ""\""1234\"""")
+#
+def update_regional_secret_with_etag project_id:, location_id:, secret_id:, etag:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -318606,8 +318638,10 @@ public class UpdateRegionalSecretWithEtag {
     }
   )
 
-  # Print the updated secret name.
-  puts ""Updated regional secret: #{secret.name}"""
+  # Print the updated secret name and the new label value.
+  puts ""Updated regional secret: #{secret.name}""
+  puts ""New label: #{secret.labels['secretmanager']}""
+end"
 "311","Secret Manager","v1","1488830","secretmanager_update_regional_secret_with_alias","CSHARP","Update regional secret with alias","Updates a regional secret with alias","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/d9c2a6b9f565b3cc81c7d720a94025f21971b702/secretmanager/api/SecretManager.Samples/UpdateRegionalSecretWithAlias.cs#L17-L50","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/UpdateRegionalSecretWithAlias.cs","d9c2a6b9f565b3cc81c7d720a94025f21971b702","L17-L50","
 using Google.Cloud.SecretManager.V1;
 using Google.Protobuf.WellKnownTypes;
@@ -318822,13 +318856,16 @@ function update_regional_secret_with_alias(string $projectId, string $locationId
     // Print the upated secret.
     printf('Updated secret: %s', $response->getName());
 }"
-"311","Secret Manager","v1","1481481","secretmanager_update_regional_secret_with_alias","RUBY","Update regional secret with alias","Updates a regional secret with alias","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/regional_snippets.rb#L716-L750","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/regional_snippets.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L716-L750","  # project_id  = ""YOUR-GOOGLE-CLOUD-PROJECT""  # (e.g. ""my-project"")
-  # location_id = ""YOUR-GOOGLE-CLOUD-LOCATION"" # (e.g. ""us-west1"")
-  # secret_id   = ""YOUR-SECRET-ID""             # (e.g. ""my-secret"")
+"311","Secret Manager","v1","1481480","secretmanager_update_regional_secret_with_alias","RUBY","Update regional secret with alias","Updates a regional secret with alias","https://github.com/googleapis/google-cloud-ruby/blob/409ca006f50193930ca06a6fa52aca4d5ad21dba/google-cloud-secret_manager/samples/update_regional_secret_with_alias.rb#L15-L54","googleapis/google-cloud-ruby","google-cloud-secret_manager/samples/update_regional_secret_with_alias.rb","409ca006f50193930ca06a6fa52aca4d5ad21dba","L15-L54","require ""google/cloud/secret_manager""
 
-  # Require the Secret Manager client library.
-  require ""google/cloud/secret_manager""
-
+##
+# Update a regional secret's version aliases
+#
+# @param project_id [String] Your Google Cloud project (e.g. ""my-project"")
+# @param location_id [String] Your Google Cloud location (e.g. ""us-west1"")
+# @param secret_id [String] Your secret name (e.g. ""my-secret"")
+#
+def update_regional_secret_with_alias project_id:, location_id:, secret_id:
   # Endpoint for the regional secret manager service.
   api_endpoint = ""secretmanager.#{location_id}.rep.googleapis.com""
 
@@ -318853,8 +318890,10 @@ function update_regional_secret_with_alias(string $projectId, string $locationId
     }
   )
 
-  # Print the updated secret name.
-  puts ""Updated regional secret: #{secret.name}"""
+  # Print the updated secret name and the new version alias.
+  puts ""Updated regional secret: #{secret.name}""
+  puts ""New version alias: #{secret.version_aliases['test']}""
+end"
 "311","Secret Manager","v1","118546","secretmanager_update_secret","CSHARP","Update secret","Updates secret metadata.","https://github.com/GoogleCloudPlatform/dotnet-docs-samples/blob/0344766808a2d579454a39781aa7c0c03b2f9c06/secretmanager/api/SecretManager.Samples/UpdateSecret.cs#L17-L44","GoogleCloudPlatform/dotnet-docs-samples","secretmanager/api/SecretManager.Samples/UpdateSecret.cs","0344766808a2d579454a39781aa7c0c03b2f9c06","L17-L44","
 using Google.Protobuf.WellKnownTypes;
 using Google.Cloud.SecretManager.V1;
@@ -334034,24 +334073,76 @@ function printGetMetadataByPropertyId(Metadata $response)
         },
       ],
     });"
-"406","Analytics Data API","v1beta","1298668","analyticsdata_run_report","PHP","Run a basic report","A sample application that runs a basic report on a Google Analytics 4 property.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/54ddb5c37aa112aeccad5320a7baa074e29c7c79/analyticsdata/quickstart.php#L52-L71","GoogleCloudPlatform/php-docs-samples","analyticsdata/quickstart.php","54ddb5c37aa112aeccad5320a7baa074e29c7c79","L52-L71","// Make an API call.
-$request = (new RunReportRequest())
-    ->setProperty('properties/' . $property_id)
-    ->setDateRanges([
-        new DateRange([
-            'start_date' => '2020-03-31',
-            'end_date' => 'today',
-        ]),
-    ])
-    ->setDimensions([new Dimension([
-            'name' => 'city',
-        ]),
-    ])
-    ->setMetrics([new Metric([
-            'name' => 'activeUsers',
+"406","Analytics Data API","v1beta","1298667","analyticsdata_run_report","PHP","Run a basic report","A sample application that runs a basic report on a Google Analytics 4 property.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/54ddb5c37aa112aeccad5320a7baa074e29c7c79/analyticsdata/src/run_report.php#L27-L98","GoogleCloudPlatform/php-docs-samples","analyticsdata/src/run_report.php","54ddb5c37aa112aeccad5320a7baa074e29c7c79","L27-L98","use Google\Analytics\Data\V1beta\Client\BetaAnalyticsDataClient;
+use Google\Analytics\Data\V1beta\DateRange;
+use Google\Analytics\Data\V1beta\Dimension;
+use Google\Analytics\Data\V1beta\Metric;
+use Google\Analytics\Data\V1beta\MetricType;
+use Google\Analytics\Data\V1beta\RunReportRequest;
+use Google\Analytics\Data\V1beta\RunReportResponse;
+
+/**
+ * @param string $propertyId Your GA-4 Property ID
+ */
+function run_report(string $propertyId)
+{
+    // Create an instance of the Google Analytics Data API client library.
+    $client = new BetaAnalyticsDataClient();
+
+    // Make an API call.
+    $request = (new RunReportRequest())
+        ->setProperty('properties/' . $propertyId)
+        ->setDateRanges([
+            new DateRange([
+                'start_date' => '2020-09-01',
+                'end_date' => '2020-09-15',
+            ]),
         ])
-    ]);
-$response = $client->runReport($request);"
+        ->setDimensions([
+            new Dimension([
+                'name' => 'country',
+            ]),
+        ])
+        ->setMetrics([
+            new Metric([
+                'name' => 'activeUsers',
+            ]),
+        ]);
+    $response = $client->runReport($request);
+
+    printRunReportResponse($response);
+}
+
+/**
+ * Print results of a runReport call.
+ * @param RunReportResponse $response
+ */
+function printRunReportResponse(RunReportResponse $response)
+{
+    // [START analyticsdata_print_run_report_response_header]
+    printf('%s rows received%s', $response->getRowCount(), PHP_EOL);
+    foreach ($response->getDimensionHeaders() as $dimensionHeader) {
+        printf('Dimension header name: %s%s', $dimensionHeader->getName(), PHP_EOL);
+    }
+    foreach ($response->getMetricHeaders() as $metricHeader) {
+        printf(
+            'Metric header name: %s (%s)%s',
+            $metricHeader->getName(),
+            MetricType::name($metricHeader->getType()),
+            PHP_EOL
+        );
+    }
+    // [END analyticsdata_print_run_report_response_header]
+
+    // [START analyticsdata_print_run_report_response_rows]
+    print 'Report result: ' . PHP_EOL;
+
+    foreach ($response->getRows() as $row) {
+        print $row->getDimensionValues()[0]->getValue()
+        . ' ' . $row->getMetricValues()[0]->getValue() . PHP_EOL;
+    }
+    // [END analyticsdata_print_run_report_response_rows]
+}"
 "406","Analytics Data API","v1beta","1298669","analyticsdata_run_pivot_report","PHP","Run a pivot report","A sample application demonstrating the usage of pivots in a report.","https://github.com/GoogleCloudPlatform/php-docs-samples/blob/54ddb5c37aa112aeccad5320a7baa074e29c7c79/analyticsdata/src/run_pivot_report.php#L30-L110","GoogleCloudPlatform/php-docs-samples","analyticsdata/src/run_pivot_report.php","54ddb5c37aa112aeccad5320a7baa074e29c7c79","L30-L110","use Google\Analytics\Data\V1beta\Client\BetaAnalyticsDataClient;
 use Google\Analytics\Data\V1beta\DateRange;
 use Google\Analytics\Data\V1beta\Dimension;
@@ -376466,7 +376557,7 @@ def create_data_store_sample(
     return operation.operation.name
 
 "
-"649","AI Applications","VERSION_UNSPECIFIED","1464748","genappbuilder_create_session","PYTHON","Create a session","Create a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c26c47baf03a1995174ae2f42e1f9a006d4a5a90/discoveryengine/session_sample.py#L19-L55","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","c26c47baf03a1995174ae2f42e1f9a006d4a5a90","L19-L55","from google.cloud import discoveryengine_v1 as discoveryengine
+"649","AI Applications","VERSION_UNSPECIFIED","1517815","genappbuilder_create_session","PYTHON","Create a session","Create a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/b3a2b5189d4f0584b4fc915cb10bb143c6440134/discoveryengine/session_sample.py#L17-L53","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","b3a2b5189d4f0584b4fc915cb10bb143c6440134","L17-L53","from google.cloud import discoveryengine_v1 as discoveryengine
 
 
 def create_session(
@@ -376488,7 +376579,7 @@ def create_session(
         discoveryengine.Session: The newly created Session.
     """"""
 
-    client = discoveryengine.ConversationalSearchServiceClient()
+    client = discoveryengine.SessionServiceClient()
 
     session = client.create_session(
         # The full resource name of the engine
@@ -376615,7 +376706,7 @@ def delete_data_store_sample(
     return operation.operation.name
 
 "
-"649","AI Applications","VERSION_UNSPECIFIED","1464745","genappbuilder_delete_session","PYTHON","Delete a session","Delete a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c26c47baf03a1995174ae2f42e1f9a006d4a5a90/discoveryengine/session_sample.py#L90-L119","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","c26c47baf03a1995174ae2f42e1f9a006d4a5a90","L90-L119","from google.cloud import discoveryengine_v1 as discoveryengine
+"649","AI Applications","VERSION_UNSPECIFIED","1517816","genappbuilder_delete_session","PYTHON","Delete a session","Delete a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/b3a2b5189d4f0584b4fc915cb10bb143c6440134/discoveryengine/session_sample.py#L88-L117","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","b3a2b5189d4f0584b4fc915cb10bb143c6440134","L88-L117","from google.cloud import discoveryengine_v1 as discoveryengine
 
 
 def delete_session(
@@ -376633,7 +376724,7 @@ def delete_session(
         session_id: The ID of the session.
     """"""
 
-    client = discoveryengine.ConversationalSearchServiceClient()
+    client = discoveryengine.SessionServiceClient()
 
     # The full resource name of the session
     name = f""projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}/sessions/{session_id}""
@@ -376724,7 +376815,7 @@ def get_data_store_sample(
     return data_store
 
 "
-"649","AI Applications","VERSION_UNSPECIFIED","1464744","genappbuilder_get_session","PYTHON","Get a session","Get a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c26c47baf03a1995174ae2f42e1f9a006d4a5a90/discoveryengine/session_sample.py#L57-L87","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","c26c47baf03a1995174ae2f42e1f9a006d4a5a90","L57-L87","from google.cloud import discoveryengine_v1 as discoveryengine
+"649","AI Applications","VERSION_UNSPECIFIED","1517819","genappbuilder_get_session","PYTHON","Get a session","Get a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/b3a2b5189d4f0584b4fc915cb10bb143c6440134/discoveryengine/session_sample.py#L55-L85","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","b3a2b5189d4f0584b4fc915cb10bb143c6440134","L55-L85","from google.cloud import discoveryengine_v1 as discoveryengine
 
 
 def get_session(
@@ -376742,7 +376833,7 @@ def get_session(
         session_id: The ID of the session.
     """"""
 
-    client = discoveryengine.ConversationalSearchServiceClient()
+    client = discoveryengine.SessionServiceClient()
 
     # The full resource name of the session
     name = f""projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}/sessions/{session_id}""
@@ -377407,7 +377498,7 @@ def list_operations_sample(
     return response
 
 "
-"649","AI Applications","VERSION_UNSPECIFIED","1464747","genappbuilder_list_sessions","PYTHON","List sessions","List sessions","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c26c47baf03a1995174ae2f42e1f9a006d4a5a90/discoveryengine/session_sample.py#L164-L203","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","c26c47baf03a1995174ae2f42e1f9a006d4a5a90","L164-L203","from google.cloud import discoveryengine_v1 as discoveryengine
+"649","AI Applications","VERSION_UNSPECIFIED","1517817","genappbuilder_list_sessions","PYTHON","List sessions","List sessions","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/b3a2b5189d4f0584b4fc915cb10bb143c6440134/discoveryengine/session_sample.py#L162-L201","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","b3a2b5189d4f0584b4fc915cb10bb143c6440134","L162-L201","from google.cloud import discoveryengine_v1 as discoveryengine
 
 
 def list_sessions(
@@ -377425,7 +377516,7 @@ def list_sessions(
         discoveryengine.ListSessionsResponse: The list of sessions.
     """"""
 
-    client = discoveryengine.ConversationalSearchServiceClient()
+    client = discoveryengine.SessionServiceClient()
 
     # The full resource name of the engine
     parent = f""projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}""
@@ -377896,7 +377987,7 @@ def multi_turn_search_sample(
             )
         print(""\n\n"")
 "
-"649","AI Applications","VERSION_UNSPECIFIED","1464746","genappbuilder_update_session","PYTHON","Update a session","Update a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c26c47baf03a1995174ae2f42e1f9a006d4a5a90/discoveryengine/session_sample.py#L122-L161","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","c26c47baf03a1995174ae2f42e1f9a006d4a5a90","L122-L161","from google.cloud import discoveryengine_v1 as discoveryengine
+"649","AI Applications","VERSION_UNSPECIFIED","1517818","genappbuilder_update_session","PYTHON","Update a session","Update a session","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/b3a2b5189d4f0584b4fc915cb10bb143c6440134/discoveryengine/session_sample.py#L120-L159","GoogleCloudPlatform/python-docs-samples","discoveryengine/session_sample.py","b3a2b5189d4f0584b4fc915cb10bb143c6440134","L120-L159","from google.cloud import discoveryengine_v1 as discoveryengine
 from google.protobuf import field_mask_pb2
 
 
@@ -377916,7 +378007,7 @@ def update_session(
     Returns:
         discoveryengine.Session: The updated Session.
     """"""
-    client = discoveryengine.ConversationalSearchServiceClient()
+    client = discoveryengine.SessionServiceClient()
 
     # The full resource name of the session
     name = f""projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}/sessions/{session_id}""
@@ -394105,8 +394196,8 @@ public class DeleteOnlineReturnPolicySample {
     deleteOnlineReturnPolicy(config, returnPolicyId);
   }
 }"
-"737","Merchant API for Shopping","v1","1514978","merchantapi_delete_product_input","CSHARP","Delete Product Input","Merchant API Code Sample to Delete Product Input","https://github.com/google/merchant-api-samples/blob/b9de1e6326eed9b70a358302a091823fa00a5be9/dotnet/examples/products/v1/DeleteProductInputSample.cs#L15-L93","google/merchant-api-samples","dotnet/examples/products/v1/DeleteProductInputSample.cs","b9de1e6326eed9b70a358302a091823fa00a5be9","L15-L93","using Google.Apis.Auth.OAuth2;
-using Google.Shopping.Merchant.Products.V1Beta;
+"737","Merchant API for Shopping","v1","1516301","merchantapi_delete_product_input","CSHARP","Delete Product Input","Merchant API Code Sample to Delete Product Input","https://github.com/google/merchant-api-samples/blob/754d22165200db9682a50ec3065d9add34fa5430/dotnet/examples/products/v1/DeleteProductInputSample.cs#L15-L93","google/merchant-api-samples","dotnet/examples/products/v1/DeleteProductInputSample.cs","754d22165200db9682a50ec3065d9add34fa5430","L15-L93","using Google.Apis.Auth.OAuth2;
+using Google.Shopping.Merchant.Products.V1;
 using System;
 using static MerchantApi.Authenticator;
 
@@ -395684,11 +395775,11 @@ def filter_accounts():
 if __name__ == ""__main__"":
   filter_accounts()
 "
-"737","Merchant API for Shopping","v1","1514799","merchantapi_filter_disapproved_products","CSHARP","Filter Disapproved Products","Merchant API Code Sample to Filter Disapproved Products","https://github.com/google/merchant-api-samples/blob/b9de1e6326eed9b70a358302a091823fa00a5be9/dotnet/examples/products/v1/FilterDisapprovedProductsSample.cs#L16-L123","google/merchant-api-samples","dotnet/examples/products/v1/FilterDisapprovedProductsSample.cs","b9de1e6326eed9b70a358302a091823fa00a5be9","L16-L123","using System;
+"737","Merchant API for Shopping","v1","1516300","merchantapi_filter_disapproved_products","CSHARP","Filter Disapproved Products","Merchant API Code Sample to Filter Disapproved Products","https://github.com/google/merchant-api-samples/blob/754d22165200db9682a50ec3065d9add34fa5430/dotnet/examples/products/v1/FilterDisapprovedProductsSample.cs#L16-L123","google/merchant-api-samples","dotnet/examples/products/v1/FilterDisapprovedProductsSample.cs","754d22165200db9682a50ec3065d9add34fa5430","L16-L123","using System;
 using Google.Api.Gax;
 using Google.Apis.Auth.OAuth2;
-using Google.Shopping.Merchant.Products.V1Beta;
-using Google.Shopping.Merchant.Reports.V1Beta;
+using Google.Shopping.Merchant.Products.V1;
+using Google.Shopping.Merchant.Reports.V1;
 using Newtonsoft.Json;
 using static MerchantApi.Authenticator;
 
@@ -400195,7 +400286,7 @@ class InsertMerchantReviewsAsyncSample
 
 $sample = new InsertMerchantReviewsAsyncSample();
 $sample->callSample();"
-"737","Merchant API for Shopping","v1","1515156","merchantapi_insert_product_input","CSHARP","Insert Product Input","Merchant API Code Sample to Insert Product Input","https://github.com/google/merchant-api-samples/blob/1ef23fcdea0f5099193184fa1d11c99ab56acae0/dotnet/examples/products/v1/InsertProductInputSample.cs#L15-L136","google/merchant-api-samples","dotnet/examples/products/v1/InsertProductInputSample.cs","1ef23fcdea0f5099193184fa1d11c99ab56acae0","L15-L136","using Google.Apis.Auth.OAuth2;
+"737","Merchant API for Shopping","v1","1516298","merchantapi_insert_product_input","CSHARP","Insert Product Input","Merchant API Code Sample to Insert Product Input","https://github.com/google/merchant-api-samples/blob/754d22165200db9682a50ec3065d9add34fa5430/dotnet/examples/products/v1/InsertProductInputSample.cs#L15-L136","google/merchant-api-samples","dotnet/examples/products/v1/InsertProductInputSample.cs","754d22165200db9682a50ec3065d9add34fa5430","L15-L136","using Google.Apis.Auth.OAuth2;
 using Google.Shopping.Merchant.Products.V1;
 using Google.Shopping.Type;
 using System;
@@ -400248,16 +400339,16 @@ namespace MerchantApi
             };
 
             // The attributes of the product.
-            Attributes attributes = new ProductAttributes
+            ProductAttributes attributes = new ProductAttributes
             {
                 Title = ""A Tale of Two Cities"",
                 Description = ""A classic novel about the French Revolution"",
                 Link = ""https://exampleWebsite.com/tale-of-two-cities.html"",
                 ImageLink = ""https://exampleWebsite.com/tale-of-two-cities.jpg"",
-                Availability = ""in stock"",
-                Condition = ""new"",
+                Availability = Availability.InStock,
+                Condition = Condition.New,
                 GoogleProductCategory = ""Media > Books"",
-                Gtin = { ""9780007350896"" },
+                Gtins = { ""9780007350896"" },
                 Shipping = { shipping, shipping2 }
             };
 
@@ -402516,7 +402607,7 @@ public class ListAdvancedAccountIssuesAsyncSample {
     listAccountIssues(config);
   }
 }"
-"737","Merchant API for Shopping","v1","1514713","merchantapi_list_accounts","CSHARP","List Accounts","Merchant API Code Sample to List Accounts","https://github.com/google/merchant-api-samples/blob/b9de1e6326eed9b70a358302a091823fa00a5be9/dotnet/examples/accounts/accounts/v1/ListAccountsSample.cs#L15-L85","google/merchant-api-samples","dotnet/examples/accounts/accounts/v1/ListAccountsSample.cs","b9de1e6326eed9b70a358302a091823fa00a5be9","L15-L85","using System;
+"737","Merchant API for Shopping","v1","1516299","merchantapi_list_accounts","CSHARP","List Accounts","Merchant API Code Sample to List Accounts","https://github.com/google/merchant-api-samples/blob/754d22165200db9682a50ec3065d9add34fa5430/dotnet/examples/accounts/accounts/v1/ListAccountsSample.cs#L15-L85","google/merchant-api-samples","dotnet/examples/accounts/accounts/v1/ListAccountsSample.cs","754d22165200db9682a50ec3065d9add34fa5430","L15-L85","using System;
 using static MerchantApi.Authenticator;
 using Google.Api.Gax;
 using Google.Apis.Auth.OAuth2;
@@ -402524,7 +402615,7 @@ using Google.Apis.Auth.OAuth2.Flows;
 using Google.Apis.Auth.OAuth2.Responses;
 using Google.Apis.Http;
 using Newtonsoft.Json;
-using Google.Shopping.Merchant.Accounts.V1Beta;
+using Google.Shopping.Merchant.Accounts.V1;
 
 
 namespace MerchantApi
@@ -403971,7 +404062,7 @@ if __name__ == ""__main__"":
   merchant_account_id = configuration.Configuration().read_merchant_info()
   list_product_reviews(merchant_account_id)
 "
-"737","Merchant API for Shopping","v1","1514641","merchantapi_list_products","CSHARP","List Products","Merchant API Code Sample to List Products","https://github.com/google/merchant-api-samples/blob/b9de1e6326eed9b70a358302a091823fa00a5be9/dotnet/examples/products/v1/ListProductsSample.cs#L15-L91","google/merchant-api-samples","dotnet/examples/products/v1/ListProductsSample.cs","b9de1e6326eed9b70a358302a091823fa00a5be9","L15-L91","using System;
+"737","Merchant API for Shopping","v1","1516302","merchantapi_list_products","CSHARP","List Products","Merchant API Code Sample to List Products","https://github.com/google/merchant-api-samples/blob/754d22165200db9682a50ec3065d9add34fa5430/dotnet/examples/products/v1/ListProductsSample.cs#L15-L91","google/merchant-api-samples","dotnet/examples/products/v1/ListProductsSample.cs","754d22165200db9682a50ec3065d9add34fa5430","L15-L91","using System;
 using static MerchantApi.Authenticator;
 using Google.Api.Gax;
 using Google.Apis.Auth.OAuth2;
@@ -403979,7 +404070,7 @@ using Google.Apis.Auth.OAuth2.Flows;
 using Google.Apis.Auth.OAuth2.Responses;
 using Google.Apis.Http;
 using Newtonsoft.Json;
-using Google.Shopping.Merchant.Products.V1Beta;
+using Google.Shopping.Merchant.Products.V1;
 
 
 namespace MerchantApi
@@ -409970,6 +410061,72 @@ func createContentCache(w io.Writer) (string, error) {
 	return res.Name, nil
 }
 "
+"739","Google Gen AI SDK","v1","1517988","googlegenaisdk_contentcache_create_with_txt_gcs_pdf","JAVA","Create a context cache","Create a context cache to reduce costs with repeated requests that contain the same token count input.","https://github.com/GoogleCloudPlatform/java-docs-samples/blob/75305dd12ff712966bb3bf90283251a2a3758f62/genai/snippets/src/main/java/genai/contentcache/ContentCacheCreateWithTextGcsPdf.java#L19-L86","GoogleCloudPlatform/java-docs-samples","genai/snippets/src/main/java/genai/contentcache/ContentCacheCreateWithTextGcsPdf.java","75305dd12ff712966bb3bf90283251a2a3758f62","L19-L86","
+import com.google.genai.Client;
+import com.google.genai.types.CachedContent;
+import com.google.genai.types.Content;
+import com.google.genai.types.CreateCachedContentConfig;
+import com.google.genai.types.HttpOptions;
+import com.google.genai.types.Part;
+import java.time.Duration;
+import java.util.Optional;
+
+public class ContentCacheCreateWithTextGcsPdf {
+
+  public static void main(String[] args) {
+    // TODO(developer): Replace these variables before running the sample.
+    String modelId = ""gemini-2.5-flash"";
+    contentCacheCreateWithTextGcsPdf(modelId);
+  }
+
+  // Creates a cached content using text and gcs pdfs files
+  public static Optional<String> contentCacheCreateWithTextGcsPdf(String modelId) {
+    // Initialize client that will be used to send requests. This client only needs to be created
+    // once, and can be reused for multiple requests.
+    try (Client client =
+        Client.builder()
+            .location(""global"")
+            .vertexAI(true)
+            .httpOptions(HttpOptions.builder().apiVersion(""v1"").build())
+            .build()) {
+
+      // Set the system instruction
+      Content systemInstruction =
+          Content.fromParts(
+              Part.fromText(
+                  ""You are an expert researcher. You always stick to the facts""
+                      + "" in the sources provided, and never make up new facts.\n""
+                      + ""Now look at these research papers, and answer the following questions.""));
+
+      // Set pdf files
+      Content contents =
+          Content.fromParts(
+              Part.fromUri(
+                  ""gs://cloud-samples-data/generative-ai/pdf/2312.11805v3.pdf"", ""application/pdf""),
+              Part.fromUri(
+                  ""gs://cloud-samples-data/generative-ai/pdf/2403.05530.pdf"", ""application/pdf""));
+
+      // Configuration for cached content using pdfs files and text
+      CreateCachedContentConfig config =
+          CreateCachedContentConfig.builder()
+              .systemInstruction(systemInstruction)
+              .contents(contents)
+              .displayName(""example-cache"")
+              .ttl(Duration.ofSeconds(86400))
+              .build();
+
+      CachedContent cachedContent = client.caches.create(modelId, config);
+      cachedContent.name().ifPresent(System.out::println);
+      cachedContent.usageMetadata().ifPresent(System.out::println);
+      // Example response:
+      // projects/111111111111/locations/global/cachedContents/1111111111111111111
+      // CachedContentUsageMetadata{audioDurationSeconds=Optional.empty, imageCount=Optional[167],
+      // textCount=Optional[153], totalTokenCount=Optional[43125],
+      // videoDurationSeconds=Optional.empty}
+      return cachedContent.name();
+    }
+  }
+}"
 "739","Google Gen AI SDK","v1","1508545","googlegenaisdk_contentcache_create_with_txt_gcs_pdf","PYTHON","Create a context cache","Create a context cache to reduce costs with repeated requests that contain the same token count input.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/c79f7d5b123cf10a19e720e52a3aa94b45b4feb3/genai/content_cache/contentcache_create_with_txt_gcs_pdf.py#L17-L62","GoogleCloudPlatform/python-docs-samples","genai/content_cache/contentcache_create_with_txt_gcs_pdf.py","c79f7d5b123cf10a19e720e52a3aa94b45b4feb3","L17-L62","    from google import genai
     from google.genai.types import Content, CreateCachedContentConfig, HttpOptions, Part
 
@@ -410046,6 +410203,38 @@ func deleteContentCache(w io.Writer, cacheName string) error {
 	return nil
 }
 "
+"739","Google Gen AI SDK","v1","1517990","googlegenaisdk_contentcache_delete","JAVA","Delete context cache","Delete a specific context cache that's no longer used.","https://github.com/GoogleCloudPlatform/java-docs-samples/blob/75305dd12ff712966bb3bf90283251a2a3758f62/genai/snippets/src/main/java/genai/contentcache/ContentCacheDelete.java#L19-L52","GoogleCloudPlatform/java-docs-samples","genai/snippets/src/main/java/genai/contentcache/ContentCacheDelete.java","75305dd12ff712966bb3bf90283251a2a3758f62","L19-L52","
+import com.google.genai.Client;
+import com.google.genai.types.HttpOptions;
+
+public class ContentCacheDelete {
+
+  public static void main(String[] args) {
+    // TODO(developer): Replace these variables before running the sample.
+    // E.g cacheName = ""projects/111111111111/locations/global/cachedContents/1111111111111111111""
+    String cacheName = ""your-cache-name"";
+    contentCacheDelete(cacheName);
+  }
+
+  // Deletes the cache using the specified cache name
+  public static void contentCacheDelete(String cacheName) {
+    // Initialize client that will be used to send requests. This client only needs to be created
+    // once, and can be reused for multiple requests.
+    try (Client client =
+        Client.builder()
+            .location(""global"")
+            .vertexAI(true)
+            .httpOptions(HttpOptions.builder().apiVersion(""v1"").build())
+            .build()) {
+
+      client.caches.delete(cacheName, null);
+      System.out.println(""Deleted cache: "" + cacheName);
+      // Example response
+      // Deleted cache: projects/111111111111/locations/global/cachedContents/1111111111111111111
+
+    }
+  }
+}"
 "739","Google Gen AI SDK","v1","1505301","googlegenaisdk_contentcache_delete","PYTHON","Delete context cache","Delete a specific context cache that's no longer used.","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/8ebc27d1cb41638dcab065eaf06131502723fa07/genai/content_cache/contentcache_delete.py#L17-L27","GoogleCloudPlatform/python-docs-samples","genai/content_cache/contentcache_delete.py","8ebc27d1cb41638dcab065eaf06131502723fa07","L17-L27","    from google import genai
 
     client = genai.Client()
@@ -411167,14 +411356,9 @@ async function generateContent(
     # Example response:
     # Okay, here's the list of objects present in both images:
     # ..."
-"739","Google Gen AI SDK","v1","1507860","googlegenaisdk_live_with_txt","PYTHON","Generate text with Gemini Live API","This sample demonstrates how to generate text using Gemini Live API","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/8fdd6fa7d7772c3f3b1b6a831b7bef88b0729e03/genai/live/live_with_txt.py#L19-L50","GoogleCloudPlatform/python-docs-samples","genai/live/live_with_txt.py","8fdd6fa7d7772c3f3b1b6a831b7bef88b0729e03","L19-L50","    from google import genai
-    from google.genai.types import (
-        Content,
-        LiveConnectConfig,
-        HttpOptions,
-        Modality,
-        Part,
-    )
+"739","Google Gen AI SDK","v1","1515498","googlegenaisdk_live_with_txt","PYTHON","Generate text with Gemini Live API","This sample demonstrates how to generate text using Gemini Live API","https://github.com/GoogleCloudPlatform/python-docs-samples/blob/ef29ddd43c1e15bf25703c7991fe95392e951425/genai/live/live_with_txt.py#L19-L47","GoogleCloudPlatform/python-docs-samples","genai/live/live_with_txt.py","ef29ddd43c1e15bf25703c7991fe95392e951425","L19-L47","    from google import genai
+    from google.genai.types import (Content, HttpOptions, LiveConnectConfig,
+                                    Modality, Part)
 
     client = genai.Client(http_options=HttpOptions(api_version=""v1beta1""))
     model_id = ""gemini-2.0-flash-live-preview-04-09""
@@ -411185,7 +411369,9 @@ async function generateContent(
     ) as session:
         text_input = ""Hello? Gemini, are you there?""
         print(""> "", text_input, ""\n"")
-        await session.send_client_content(turns=Content(role=""user"", parts=[Part(text=text_input)]))
+        await session.send_client_content(
+            turns=Content(role=""user"", parts=[Part(text=text_input)])
+        )
 
         response = []
 
