@@ -1,0 +1,86 @@
+2025-08-07 07:07:50.654 [warning] Dir "/home/yellaboinasuryateja/summerizer-youtube/.pixi/envs" is not watchable (directory does not exist)
+2025-08-07 07:07:50.717 [info] Starting Environment refresh
+2025-08-07 07:07:50.717 [info] Starting Environment refresh
+2025-08-07 07:07:50.735 [info] > hatch env show --json
+2025-08-07 07:07:50.735 [info] cwd: .
+2025-08-07 07:07:52.059 [info] Environments refresh finished (event): 1343 milliseconds
+2025-08-07 07:07:52.059 [info] Environments refresh finished (event): 1342 milliseconds
+2025-08-07 07:07:52.059 [info] Environments refresh paths discovered: 1343 milliseconds
+2025-08-07 07:07:52.059 [info] Environments refresh paths discovered: 1342 milliseconds
+2025-08-07 07:07:52.061 [info] Environment refresh took 1346 milliseconds
+2025-08-07 07:07:52.062 [info] Environment refresh took 1345 milliseconds
+2025-08-07 07:07:52.068 [info] > pyenv which python
+2025-08-07 07:07:52.068 [info] cwd: .
+2025-08-07 07:07:52.086 [info] Python interpreter path: /bin/python
+2025-08-07 07:07:55.060 [info] Starting Jedi language server for summerizer-youtube.
+2025-08-07 07:09:11.259 [info] Running installed packages checker:  {
+  id: '/bin/python',
+  sysPrefix: '/usr',
+  envType: 'Global',
+  envName: '',
+  envPath: '/',
+  path: '/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: 'Python 3.12.3 64-bit',
+  detailedDisplayName: 'Python 3.12.3 64-bit',
+  type: undefined
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/summerizer-youtube/requirements.txt
+2025-08-07 07:09:11.260 [info] > /bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:09:21.629 [info] Running installed packages checker:  {
+  id: '/bin/python',
+  sysPrefix: '/usr',
+  envType: 'Global',
+  envName: '',
+  envPath: '/',
+  path: '/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: 'Python 3.12.3 64-bit',
+  detailedDisplayName: 'Python 3.12.3 64-bit',
+  type: undefined
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/summerizer-youtube/requirements.txt
+2025-08-07 07:09:21.629 [info] > /bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:09:37.152 [info] Running installed packages checker:  {
+  id: '/bin/python',
+  sysPrefix: '/usr',
+  envType: 'Global',
+  envName: '',
+  envPath: '/',
+  path: '/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: 'Python 3.12.3 64-bit',
+  detailedDisplayName: 'Python 3.12.3 64-bit',
+  type: undefined
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/summerizer-youtube/requirements.txt
+2025-08-07 07:09:37.152 [info] > /bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:09:53.214 [info] > ./venv/bin/python -I /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/get_output_via_markers.py /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/interpreterInfo.py
+2025-08-07 07:09:53.214 [info] Environments refresh paths discovered: 27 milliseconds
+2025-08-07 07:09:53.251 [info] Environments refresh finished (event): 64 milliseconds
+2025-08-07 07:10:22.046 [info] Discover tests for workspace name: summerizer-youtube - uri: /home/yellaboinasuryateja/summerizer-youtube/app.py
+2025-08-07 07:10:38.115 [info] Discover tests for workspace name: summerizer-youtube - uri: /home/yellaboinasuryateja/summerizer-youtube/app.py

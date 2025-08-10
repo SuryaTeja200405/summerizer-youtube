@@ -1,0 +1,10 @@
+2025-08-05 14:58:14.955 [info] 
+
+
+
+
+2025-08-05 14:58:14.973 [info] Extension host agent started.
+2025-08-05 14:58:17.465 [info] [127.0.0.1][36c00078][ManagementConnection] New connection established.
+2025-08-05 14:58:17.694 [info] [127.0.0.1][5a7948b1][ExtensionHostConnection] New connection established.
+2025-08-05 14:58:19.862 [info] [127.0.0.1][5a7948b1][ExtensionHostConnection] <1200> Launched Extension Host Process.
+2025-08-05 15:02:50.174 [info] [127.0.0.1][36c00078][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...

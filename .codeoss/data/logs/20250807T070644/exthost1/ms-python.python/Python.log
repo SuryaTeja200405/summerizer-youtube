@@ -1,0 +1,6 @@
+2025-08-07 07:06:53.403 [warning] Dir "/home/yellaboinasuryateja/.pixi/envs" is not watchable (directory does not exist)
+2025-08-07 07:06:55.717 [info] > pyenv which python
+2025-08-07 07:06:55.717 [info] cwd: .
+2025-08-07 07:06:55.960 [info] > /bin/python -I /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/get_output_via_markers.py /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/interpreterInfo.py
+2025-08-07 07:06:56.036 [info] Python interpreter path: /bin/python
+2025-08-07 07:06:58.100 [info] Starting Jedi language server for yellaboinasuryateja.

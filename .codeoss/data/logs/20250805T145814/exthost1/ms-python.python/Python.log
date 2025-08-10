@@ -1,0 +1,15 @@
+2025-08-05 14:59:13.111 [warning] Dir "/home/yellaboinasuryateja/.pixi/envs" is not watchable (directory does not exist)
+2025-08-05 14:59:13.202 [info] Starting Environment refresh
+2025-08-05 14:59:13.203 [info] Starting Environment refresh
+2025-08-05 14:59:13.226 [info] > hatch env show --json
+2025-08-05 14:59:13.226 [info] cwd: .
+2025-08-05 14:59:13.241 [info] Environments refresh finished (event): 40 milliseconds
+2025-08-05 14:59:13.241 [info] Environments refresh paths discovered: 40 milliseconds
+2025-08-05 14:59:13.243 [info] Environment refresh took 43 milliseconds
+2025-08-05 14:59:13.243 [info] Environments refresh finished (event): 40 milliseconds
+2025-08-05 14:59:13.243 [info] Environments refresh paths discovered: 40 milliseconds
+2025-08-05 14:59:13.244 [info] Environment refresh took 42 milliseconds
+2025-08-05 14:59:13.250 [info] > pyenv which python
+2025-08-05 14:59:13.250 [info] cwd: .
+2025-08-05 14:59:13.270 [info] Python interpreter path: /bin/python
+2025-08-05 14:59:19.678 [info] Starting Jedi language server for yellaboinasuryateja.

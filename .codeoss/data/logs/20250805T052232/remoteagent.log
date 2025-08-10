@@ -1,0 +1,17 @@
+2025-08-05 05:22:32.644 [info] 
+
+
+
+
+2025-08-05 05:22:32.664 [info] Extension host agent started.
+2025-08-05 05:22:32.689 [info] Started initializing default profile extensions in extensions installation folder. file:///home/yellaboinasuryateja/.codeoss/extensions
+2025-08-05 05:22:32.707 [info] Completed initializing default profile extensions in extensions installation folder. file:///home/yellaboinasuryateja/.codeoss/extensions
+2025-08-05 05:22:35.903 [info] [127.0.0.1][4835d472][ManagementConnection] New connection established.
+2025-08-05 05:22:35.989 [info] [127.0.0.1][312ab958][ExtensionHostConnection] New connection established.
+2025-08-05 05:22:38.870 [info] [127.0.0.1][312ab958][ExtensionHostConnection] <1288> Launched Extension Host Process.
+2025-08-05 05:33:40.548 [info] [127.0.0.1][4835d472][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2025-08-05 05:33:41.145 [info] [127.0.0.1][312ab958][ExtensionHostConnection] <1288> Extension Host Process exited with code: 0, signal: null.
+2025-08-05 05:33:42.200 [info] [127.0.0.1][88d881a5][ManagementConnection] New connection established.
+2025-08-05 05:33:42.315 [info] [127.0.0.1][8c890e34][ExtensionHostConnection] New connection established.
+2025-08-05 05:33:42.321 [info] [127.0.0.1][8c890e34][ExtensionHostConnection] <1429> Launched Extension Host Process.
+2025-08-05 06:33:11.754 [info] [127.0.0.1][88d881a5][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...

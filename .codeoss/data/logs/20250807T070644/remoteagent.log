@@ -1,0 +1,34 @@
+2025-08-07 07:06:44.352 [info] 
+
+
+
+
+2025-08-07 07:06:44.352 [info] Extension host agent started.
+2025-08-07 07:06:47.488 [info] [127.0.0.1][85bd6acb][ManagementConnection] New connection established.
+2025-08-07 07:06:47.609 [info] [127.0.0.1][b952f87d][ExtensionHostConnection] New connection established.
+2025-08-07 07:06:47.705 [info] ComputeTargetPlatform: linux-x64
+2025-08-07 07:06:48.387 [info] [127.0.0.1][b952f87d][ExtensionHostConnection] <1316> Launched Extension Host Process.
+2025-08-07 07:07:44.687 [info] [127.0.0.1][85bd6acb][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2025-08-07 07:07:46.705 [info] [127.0.0.1][c95a13d3][ManagementConnection] New connection established.
+2025-08-07 07:07:46.798 [info] [127.0.0.1][1a36e6b1][ExtensionHostConnection] New connection established.
+2025-08-07 07:07:46.804 [info] [127.0.0.1][1a36e6b1][ExtensionHostConnection] <2249> Launched Extension Host Process.
+2025-08-07 07:07:48.786 [info] [127.0.0.1][b952f87d][ExtensionHostConnection] <1316> Extension Host Process exited with code: 0, signal: null.
+2025-08-07 07:30:55.357 [info] [127.0.0.1][c95a13d3][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2025-08-07 07:30:55.639 [info] [127.0.0.1][1a36e6b1][ExtensionHostConnection] <2249> Extension Host Process exited with code: 0, signal: null.
+2025-08-07 07:31:50.222 [info] [127.0.0.1][22d0f3e9][ManagementConnection] New connection established.
+2025-08-07 07:31:50.509 [info] [127.0.0.1][34941be3][ExtensionHostConnection] New connection established.
+2025-08-07 07:31:50.563 [info] [127.0.0.1][34941be3][ExtensionHostConnection] <4674> Launched Extension Host Process.
+2025-08-07 07:32:26.842 [info] [127.0.0.1][22d0f3e9][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2025-08-07 07:32:28.047 [info] [127.0.0.1][b48042a7][ManagementConnection] New connection established.
+2025-08-07 07:32:28.218 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] New connection established.
+2025-08-07 07:32:28.223 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555> Launched Extension Host Process.
+2025-08-07 07:32:31.057 [info] [127.0.0.1][34941be3][ExtensionHostConnection] <4674> Extension Host Process exited with code: 0, signal: null.
+2025-08-07 07:44:33.764 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555><stderr> [*** LOG ERROR #0001 ***] [2025-08-07 07:44:33] [c9885d42-b6a0-4ff8-944e-2e0f69355b6a] Failed flush to file /home/yellaboinasuryateja/.codeoss/data/logs/20250807T070644/exthost4/output_logging_20250807T073232/5-Gemini Code Assist.log: No space left on device
+
+2025-08-07 07:45:01.822 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555><stderr> [*** LOG ERROR #0003 ***] [2025-08-07 07:45:01] [c9885d42-b6a0-4ff8-944e-2e0f69355b6a] Failed flush to file /home/yellaboinasuryateja/.codeoss/data/logs/20250807T070644/exthost4/output_logging_20250807T073232/5-Gemini Code Assist.log: No space left on device
+
+2025-08-07 07:45:07.425 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555><stderr> [*** LOG ERROR #0023 ***] [2025-08-07 07:45:07] [c9885d42-b6a0-4ff8-944e-2e0f69355b6a] Failed flush to file /home/yellaboinasuryateja/.codeoss/data/logs/20250807T070644/exthost4/output_logging_20250807T073232/5-Gemini Code Assist.log: No space left on device
+
+2025-08-07 07:45:14.550 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555><stderr> [*** LOG ERROR #0024 ***] [2025-08-07 07:45:14] [c9885d42-b6a0-4ff8-944e-2e0f69355b6a] Failed flush to file /home/yellaboinasuryateja/.codeoss/data/logs/20250807T070644/exthost4/output_logging_20250807T073232/5-Gemini Code Assist.log: No space left on device
+
+2025-08-07 07:45:15.741 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555><stderr> [*** LOG ERROR #0039 ***] [2025-08-07 07:45:15] [c9885d42-b6a0-4ff8-944e-2e0f69355b6a] Failed flush to file /home/yellaboinasuryateja/.codeoss/data/logs/20250807T070644/exthost4/output_logging_20250807T073232/5-Gemini Code Assist.log: No sp2025-08-07 07:53:40.537 [info] [127.0.0.1][6f31d962][ExtensionHostConnection] <5555> Extension Host Process exited with code: 0, signal: null.

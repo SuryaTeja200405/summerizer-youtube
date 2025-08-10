@@ -1,0 +1,122 @@
+2025-08-07 07:32:34.279 [warning] Dir "/home/yellaboinasuryateja/llm/.pixi/envs" is not watchable (directory does not exist)
+2025-08-07 07:32:34.279 [info] Starting Environment refresh
+2025-08-07 07:32:34.279 [info] Starting Environment refresh
+2025-08-07 07:32:34.279 [info] > hatch env show --json
+2025-08-07 07:32:34.279 [info] cwd: .
+2025-08-07 07:32:34.308 [info] Environments refresh finished (event): 1276 milliseconds
+2025-08-07 07:32:34.308 [info] Environments refresh finished (event): 1275 milliseconds
+2025-08-07 07:32:34.308 [info] Environments refresh paths discovered: 1276 milliseconds
+2025-08-07 07:32:34.308 [info] Environments refresh paths discovered: 1275 milliseconds
+2025-08-07 07:32:34.310 [info] Environment refresh took 1279 milliseconds
+2025-08-07 07:32:34.310 [info] Environment refresh took 1277 milliseconds
+2025-08-07 07:32:34.315 [info] > pyenv which python
+2025-08-07 07:32:34.315 [info] cwd: .
+2025-08-07 07:32:34.333 [info] Python interpreter path: /bin/python
+2025-08-07 07:32:37.568 [info] Starting Jedi language server for llm.
+2025-08-07 07:35:01.005 [info] Running installed packages checker:  {
+  id: '/bin/python',
+  sysPrefix: '/usr',
+  envType: 'Global',
+  envName: '',
+  envPath: '/',
+  path: '/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: 'Python 3.12.3 64-bit',
+  detailedDisplayName: 'Python 3.12.3 64-bit',
+  type: undefined
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/llm/requirements.txt
+2025-08-07 07:35:01.005 [info] > /bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:40:21.462 [info] Running installed packages checker:  {
+  id: '/bin/python',
+  sysPrefix: '/usr',
+  envType: 'Global',
+  envName: '',
+  envPath: '/',
+  path: '/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: 'Python 3.12.3 64-bit',
+  detailedDisplayName: 'Python 3.12.3 64-bit',
+  type: undefined
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/llm/requirements.txt
+2025-08-07 07:40:21.463 [info] > /bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:40:29.538 [info] Discover tests for workspace name: llm - uri: /home/yellaboinasuryateja/llm/app.py
+2025-08-07 07:41:00.859 [info] Running installed packages checker:  {
+  id: '/bin/python',
+  sysPrefix: '/usr',
+  envType: 'Global',
+  envName: '',
+  envPath: '/',
+  path: '/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: 'Python 3.12.3 64-bit',
+  detailedDisplayName: 'Python 3.12.3 64-bit',
+  type: undefined
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/llm/requirements.txt
+2025-08-07 07:41:00.859 [info] > /bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:41:56.397 [info] > ./venv/bin/python -I /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/get_output_via_markers.py /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/interpreterInfo.py
+2025-08-07 07:41:56.397 [info] Environments refresh paths discovered: 26 milliseconds
+2025-08-07 07:41:56.435 [info] Environments refresh finished (event): 64 milliseconds
+2025-08-07 07:42:00.950 [info] Running installed packages checker:  {
+  id: '/home/yellaboinasuryateja/llm/venv/bin/python',
+  sysPrefix: '/home/yellaboinasuryateja/llm/venv',
+  envType: 'Venv',
+  envName: 'venv',
+  envPath: '/home/yellaboinasuryateja/llm/venv',
+  path: '/home/yellaboinasuryateja/llm/venv/bin/python',
+  architecture: 3,
+  sysVersion: '3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]',
+  version: {
+    raw: '3.12.3',
+    major: 3,
+    minor: 12,
+    patch: 3,
+    build: [],
+    prerelease: [ 'final', '0' ]
+  },
+  displayName: "Python 3.12.3 ('venv')",
+  detailedDisplayName: "Python 3.12.3 ('venv': venv)",
+  type: 'Virtual'
+} /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py /home/yellaboinasuryateja/llm/requirements.txt
+2025-08-07 07:42:00.950 [info] > ./venv/bin/python /google/devshell/editor/code-oss-for-cloud-shell/extensions/ms-python.python/python_files/installed_check.py ./requirements.txt
+2025-08-07 07:42:00.951 [info] Discover tests for workspace name: llm - uri: /home/yellaboinasuryateja/llm
+2025-08-07 07:42:00.952 [info] Python interpreter path: ./venv/bin/python
+2025-08-07 07:42:01.738 [info] Starting Jedi language server for llm.
+2025-08-07 07:42:05.009 [info] Send text to terminal: source venv/bin/activate
+
+2025-08-07 07:42:15.109 [info] Send text to terminal: pip install -r requirements.txt
+
+2025-08-07 07:44:33.713 [info] Send text to terminal: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+2025-08-07 07:45:35.520 [info] Send text to terminal: df -h .
+
+2025-08-07 07:45:45.039 [info] Send text to terminal: pip cache purge
+
+2025-08-07 07:45:52.733 [info] Send text to terminal: pip install --no-cache-dir -r requirements.txt
+

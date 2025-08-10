@@ -1,0 +1,33 @@
+Initializing document watcher...
+Document watcher initialized
+llm/app.py: {}
+No more open editors.
+No more open editors.
+llm/app.py: {}
+llm/app.py: {}
+llm/app.py: Using EditorConfig core...
+llm/test_content.sh: {}
+llm/test_content.sh: Using EditorConfig core...
+llm/.vscode/tasks.json: {}
+llm/.vscode/tasks.json: Using EditorConfig core...
+llm/.readmes/intellij/README.md: {}
+llm/.readmes/intellij/README.md: Using EditorConfig core...
+llm/.readmes/theia/README.md: {}
+llm/.readmes/theia/README.md: Using EditorConfig core...
+llm/.readmes/vscode/README.md: {}
+llm/.readmes/vscode/README.md: Using EditorConfig core...
+llm/templates/index.html: {}
+llm/templates/index.html: Using EditorConfig core...
+llm/static/style.css: {}
+llm/static/style.css: Using EditorConfig core...
+llm/requirements.txt: {}
+llm/requirements.txt: Using EditorConfig core...
+llm/requirements.txt: {}
+llm/requirements.txt: {}
+llm/requirements.txt: {}
+llm/requirements.txt: {}
+llm/requirements.txt: {}
+llm/requirements.txt: {}
+llm/requirements.txt: {}
+llm/app.py: {}
+llm/app.py: {}

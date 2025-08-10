@@ -1,0 +1,50 @@
+2025-08-05 05:33:50.129 [info] [main] Log level: Info
+2025-08-05 05:33:50.129 [info] [main] Validating found git in: "git"
+2025-08-05 05:33:50.129 [info] [main] Using git "2.43.0" from "git"
+2025-08-05 05:33:50.129 [info] [Model][doInitialScan] Initial repository scan started
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [2ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [2ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [1ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [1ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [2ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [2ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] > git rev-parse --show-toplevel [2ms]
+2025-08-05 05:33:50.129 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:33:50.129 [info] [Model][doInitialScan] Initial repository scan completed - repositories (0), closed repositories (0), parent repositories (0), unsafe repositories (0)
+2025-08-05 05:34:07.061 [info] > git rev-parse --show-toplevel [6ms]
+2025-08-05 05:34:07.061 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:52:29.396 [info] > git rev-parse --show-toplevel [10ms]
+2025-08-05 05:52:29.396 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:52:31.109 [info] > git rev-parse --show-toplevel [9ms]
+2025-08-05 05:52:31.109 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 05:56:55.825 [info] > git rev-parse --show-toplevel [8ms]
+2025-08-05 05:56:55.825 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 06:00:15.071 [info] > git rev-parse --show-toplevel [11ms]
+2025-08-05 06:00:15.071 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 06:09:45.354 [info] > git rev-parse --show-toplevel [4ms]
+2025-08-05 06:09:45.354 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 06:25:51.166 [info] > git rev-parse --show-toplevel [2ms]
+2025-08-05 06:25:51.166 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-08-05 06:25:51.985 [info] > git rev-parse --show-toplevel [3ms]
+2025-08-05 06:25:51.985 [info] fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
