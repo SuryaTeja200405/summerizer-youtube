@@ -48,3 +48,16 @@ git init
 git add .
 git commit -m "Initial commit from Google Cloud Shell"
 source /home/yellaboinasuryateja/summerizer-youtube/venv/bin/activate
+git init
+git add .
+git commit -m "Initial commit from Google Cloud Shell"
+git branch -M main
+git remote add origin https://github.com/SuryaTeja200405/summerizer-youtube.git
+git push -u origin main
+source /home/yellaboinasuryateja/summerizer-youtube/venv/bin/activate
+cd ~/summarizer-youtube
+cd ~/cloudshell_open/summarizer-youtube
+cd ~/summarizer-youtube
+pwd
+ls
+source venv/bin/activate
