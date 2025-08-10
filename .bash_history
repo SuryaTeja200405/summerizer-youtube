@@ -61,3 +61,11 @@ cd ~/summarizer-youtube
 pwd
 ls
 source venv/bin/activate
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/SuryaTeja200405/summarizer-youtube.git
+git push -u origin main
+cd ~/summarizer-youtube
+git init
